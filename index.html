@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal Sistem Sosial Budaya Indonesia</title>
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --gray: #94a3b8;
+            --gray-light: #f1f5f9;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e293b;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --warning: #f59e0b;
+            --warning-light: #713f12;
+            --gray: #64748b;
+            --gray-light: #1e293b;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #app {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+            background: var(--gray-light);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            background: var(--gray-light);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .header-top h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header-top h1 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .header-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .header-stats .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+        .badge-gray {
+            background: var(--gray-light);
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 12px 0 4px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform 0.15s;
+            font-size: 0.95rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .option .text {
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+        .option.correct .letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+        }
+        .option.wrong .letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+        .option.disabled:hover {
+            border-color: transparent;
+            transform: none;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+        }
+
+        .feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.correct {
+            background: var(--success-light);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+        .feedback.wrong {
+            background: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+        }
+        .feedback .answer-reveal {
+            font-weight: 600;
+        }
+        .feedback .explanation {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 8px;
+        }
+        .question-nav .qn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--gray-light);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s;
+            border: 1.5px solid transparent;
+        }
+        .question-nav .qn:hover {
+            transform: scale(1.05);
+        }
+        .question-nav .qn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .question-nav .qn.answered-correct {
+            background: var(--success);
+            color: #fff;
+        }
+        .question-nav .qn.answered-wrong {
+            background: var(--danger);
+            color: #fff;
+        }
+        .question-nav .qn.current {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .setup-grid label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .setup-grid select,
+        .setup-grid input {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border var(--transition);
+        }
+        .setup-grid select:focus,
+        .setup-grid input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .setup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
+        }
+        .mode-tabs .btn {
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+        }
+        .mode-tabs .btn.active-mode {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .review-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item .r-num {
+            font-weight: 700;
+            min-width: 40px;
+            font-size: 0.9rem;
+        }
+        .review-item .r-q {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        .review-item .r-answer {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .review-item .r-answer.correct {
+            color: var(--success);
+        }
+        .review-item .r-answer.wrong {
+            color: var(--danger);
+        }
+
+        .review-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== QRIS STYLING ===== */
+        .qris-section {
+            margin-top: 24px;
+            padding: 24px 20px 20px;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, var(--surface), var(--gray-light));
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: border-color var(--transition);
+        }
+        .qris-section:hover {
+            border-color: var(--primary);
+        }
+
+        .qris-section .qris-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .qris-section .qris-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .qris-section .qris-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            padding: 8px;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .qris-section .qris-image-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .qris-section .qris-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 200px;
+            border-radius: calc(var(--radius-sm) - 2px);
+            background: #fff;
+        }
+
+        .qris-section .qris-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 99px;
+            margin: 10px auto 12px;
+            opacity: 0.4;
+        }
+
+        .qris-section .qris-caption {
+            margin-top: 6px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .qris-section .qris-caption .highlight {
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .qris-section .qris-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .qris-section {
+                padding: 18px 14px 16px;
+                margin-top: 18px;
+            }
+            .qris-section .qris-image-wrapper {
+                max-width: 160px;
+            }
+            .qris-section .qris-image {
+                max-width: 140px;
+            }
+            .qris-section .qris-caption {
+                font-size: 1.05rem;
+            }
+            .qris-section .qris-title {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .qris-section .qris-image-wrapper {
+                max-width: 130px;
+                padding: 6px;
+            }
+            .qris-section .qris-image {
+                max-width: 110px;
+            }
+            .qris-section .qris-caption {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ===== RESPONSIF ===== */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .header-top h1 {
+                font-size: 1.2rem;
+            }
+            .header-stats {
+                font-size: 0.8rem;
+                gap: 10px;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .option {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+            .mode-tabs .btn {
+                min-width: 60px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .question-nav .qn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .result-detail {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .scroll-x {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--gray-light);
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="card">
+            <div class="header-top">
+                <h1>📘 Sistem Sosial Budaya Indonesia <small>90 Soal</small></h1>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span class="header-stats">
+                        <span id="progressText">0/0</span>
+                        <span>|</span>
+                        <span>✅ <span id="correctCount">0</span></span>
+                        <span>❌ <span id="wrongCount">0</span></span>
+                        <span>🎯 <span id="scorePercent">0%</span></span>
+                    </span>
+                    <button class="theme-toggle" id="themeToggle" title="Mode Gelap">🌙</button>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- ===== SETUP ===== -->
+        <div class="card" id="setupPanel">
+            <div class="card-header">
+                <span class="card-title">⚙️ Pengaturan Latihan</span>
+                <span style="font-size:0.85rem;color:var(--text-secondary);">Total soal: <strong id="totalSoalDisplay">90</strong></span>
+            </div>
+
+            <div class="mode-tabs" id="modeTabs">
+                <button class="btn active-mode" data-mode="all">📚 Semua Soal</button>
+                <button class="btn" data-mode="count">🔢 Pilih Jumlah</button>
+                <button class="btn" data-mode="range">📏 Rentang</button>
+                <button class="btn" data-mode="pick">☑️ Pilih Tertentu</button>
+                <button class="btn" data-mode="random">🎲 Acak</button>
+            </div>
+
+            <div id="modeOptions"></div>
+
+            <div class="setup-actions">
+                <button class="btn btn-primary" id="startBtn">🚀 Mulai Latihan</button>
+                <button class="btn btn-outline" id="resetBtn">🔄 Mulai Ulang</button>
+            </div>
+
+            <div style="margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+                💡 Pilih mode lalu klik "Mulai Latihan"
+            </div>
+            <div style="margin-top:8px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+                    <input type="checkbox" id="examModeCheck">
+                    🎯 Mode Ujian (hasil & pembahasan di akhir)
+                </label>
+            </div>
+
+            <!-- ===== QRIS SECTION ===== -->
+            <div class="qris-section">
+                <div class="qris-title">
+                    <span class="icon">💳</span> Dukung Perjalanan Ibadah
+                </div>
+                <div class="qris-image-wrapper">
+                    <img src="IMG_2166.PNG" alt="QRIS Gasan Naik Haji" class="qris-image" />
+                </div>
+                <div class="qris-divider"></div>
+                <div class="qris-caption">
+                    <span class="highlight">Gasan Naik Haji</span>
+                </div>
+                <div class="qris-sub">🔹 Scan QRIS untuk berdonasi 🔹</div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL SOAL ===== -->
+        <div class="card hidden" id="questionPanel">
+            <div class="flex-between mb-8">
+                <div>
+                    <span class="question-number" id="qNumDisplay">Soal 1</span>
+                    <span style="margin-left:8px;font-size:0.85rem;color:var(--text-secondary);" id="qIndexDisplay">1 / 90</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" id="prevBtn">◀ Sebelum</button>
+                    <button class="btn btn-sm btn-outline" id="nextBtn">Berikut ▶</button>
+                </div>
+            </div>
+
+            <div class="question-text" id="questionText">Loading...</div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="answer-reveal" id="feedbackAnswer"></div>
+                <div class="explanation" id="feedbackExplanation"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-success" id="nextQuestionBtn" disabled>➡️ Soal Berikutnya</button>
+                <button class="btn btn-outline" id="reviewToggleBtn">📋 Review</button>
+                <button class="btn btn-outline" id="restartFromQuestionBtn" style="color:var(--danger);border-color:var(--danger);">🔄 Mulai Ulang Latihan</button>
+            </div>
+
+            <div class="scroll-x mt-12">
+                <div class="question-nav" id="questionNav"></div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL REVIEW ===== -->
+        <div class="card hidden" id="reviewPanel">
+            <div class="card-header">
+                <span class="card-title">📋 Review Jawaban</span>
+                <button class="btn btn-sm btn-outline" id="closeReviewBtn">✕ Tutup</button>
+            </div>
+            <div class="review-filter">
+                <button class="btn btn-sm btn-outline active-review-filter" data-filter="all">Semua</button>
+                <button class="btn btn-sm btn-outline" data-filter="correct">✅ Benar</button>
+                <button class="btn btn-sm btn-outline" data-filter="wrong">❌ Salah</button>
+                <button class="btn btn-sm btn-outline" data-filter="unanswered">⬜ Belum</button>
+            </div>
+            <div id="reviewList"></div>
+        </div>
+
+        <!-- ===== PANEL HASIL ===== -->
+        <div class="card hidden" id="resultPanel">
+            <div class="text-center">
+                <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+                <div class="result-score" id="finalScore">0%</div>
+                <div class="result-detail">
+                    ✅ Benar: <span id="finalCorrect">0</span> &nbsp;|&nbsp; ❌ Salah: <span id="finalWrong">0</span>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="retryWrongBtn">🔁 Kerjakan Ulang Soal Salah</button>
+                    <button class="btn btn-outline" id="resultResetBtn">🔄 Mulai Ulang</button>
+                </div>
+                <div style="margin-top:20px;">
+                    <button class="btn btn-outline" id="resultReviewBtn">📋 Lihat Review</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  1.  DATA SOAL (90 SOAL) – SISTEM SOSIAL BUDAYA INDONESIA
+        // ============================================================
+        const MASTER_QUESTIONS = [{
+            id: 1,
+            question: "Berikut ini adalah penjelasan tentang asimilasi, yaitu...",
+            options: [
+                "A. Pembauran suatu kebudayaan dengan kebudayaan lain tanpa menghilangkan ciri khas budaya aslinya",
+                "B. Pembauran suatu kebudayaan yang disertai dengan hilangnya ciri khas kebudayaan aslinya sehingga membentuk suatu kebudayaan yang baru",
+                "C. Bercampurnya suatu kebudayaan ke dalam kebudayaan dominan",
+                "D. Menyatunya berbagai kebudayaan ke dalam kebudayaan dominan tanpa menghilangkan ciri khas kebudayaan aslinya"
+            ],
+            correct: 1,
+            explanation: "Asimilasi adalah pembauran budaya yang disertai hilangnya ciri khas budaya asli sehingga terbentuk budaya baru."
+        }, {
+            id: 2,
+            question: "Bhikhu Parekh menekankan bahwa salah satu faktor kunci dalam multikulturalisme adalah manusia dan kebudayaannya tidak dapat dipisahkan. Hal ini artinya...",
+            options: [
+                "A. Manusia tumbuh, berkembang dan hidup dalam dunia yang terstruktur oleh budaya",
+                "B. Manusia adalah yang menciptakan kebudayaan",
+                "C. Kebudayaan hidup bersama dengan manusia yang menciptakannya",
+                "D. Manusia dan kebudayaan saling tergantung satu sama lain"
+            ],
+            correct: 0,
+            explanation: "Manusia tumbuh dan hidup dalam dunia yang terstruktur oleh budaya, sehingga manusia dan budaya tidak dapat dipisahkan."
+        }, {
+            id: 3,
+            question: "Dalam masyarakat Indonesia, terdapat konsep agama, religi dan religi. Religi agama dipahami sebagai...",
+            options: [
+                "A. Sistem keyakinan yang dianut suatu kelompok atau masyarakat yang tindakannya diwujudkan untuk menginterpretasi dan merespon apa saja yang dirasa dan diyakini sebagai suatu yang gaib dan suci",
+                "B. Seperangkat aturan yang mengatur hubungan manusia dengan Tuhan, dengan manusia lain dan dengan lingkungan, di mana manusia itu berada yang resmi diakui oleh negara",
+                "C. Satuan-satuan keyakinan lainnya yang ada dan hidup dalam masyarakat",
+                "D. Sistem kepercayaan yang dianggap sebagai bayang-bayang manusia tentang bentuk dunia, alam gaib, hidup, mati dan sebagainya"
+            ],
+            correct: 1,
+            explanation: "Religi agama adalah seperangkat aturan yang mengatur hubungan manusia dengan Tuhan, sesama, dan lingkungan yang resmi diakui negara."
+        }, {
+            id: 4,
+            question: "Setiap masyarakat dan kebudayaan suku-suku bangsa di dunia, termasuk di Indonesia, memiliki penjelasan tentang alam dunia gaib yang dipercaya ditinggali oleh berbagai makhluk dan kekuatan tidak dapat dikuasai oleh manusia dengan cara yang biasa. Salah satunya adalah adanya kelompok makhluk halus. Keberadaan makhluk halus ini dijelaskan sebagai...",
+            options: [
+                "A. Fenomena gaib yang membutuhkan 'ilmu': pengetahuan dan kemampuan untuk melihat atau kekuatan kebatinan",
+                "B. Kemampuan luar biasa yang melampaui batas kemampuan manusia biasa, seringkali dianggap bersifat gaib atau supranatural",
+                "C. Penduduk dari dunia alam gaib, yang ada di sekitar tempat tinggal manusia, dan dianggap memiliki sosok beraneka ragam sesuai tempat di mana berada",
+                "D. Kemampuan luar biasa yang mengandung unsur sihir dan untuk melakukannya diperlukan 'ilmu': pengetahuan dan kekuatan kebatinan"
+            ],
+            correct: 2,
+            explanation: "Makhluk halus dianggap sebagai penduduk dunia gaib yang berada di sekitar manusia dengan sosok beraneka ragam."
+        }, {
+            id: 5,
+            question: "Berikut ini yang termasuk asumsi perspektif fungsional dalam melihat demokrasi yaitu...",
+            options: [
+                "A. Masyarakat akan sangat bergantung pada orang yang telah dipilihnya dalam pemilihan umum",
+                "B. Pemimpin yang dipimpin melalui pemilu tidak harus menjalankan kewenangan yang diberikan oleh pemilih",
+                "C. Terdapat hubungan saling ketergantungan antara pemimpin dengan masyarakat yang memilihnya",
+                "D. Kekuasaan yang telah diberikan melalui pemilihan umum tidak dapat ditarik kembali oleh konstituenya"
+            ],
+            correct: 2,
+            explanation: "Perspektif fungsional melihat adanya hubungan saling ketergantungan antara pemimpin dan masyarakat."
+        }, {
+            id: 6,
+            question: "Pemberian angpau pada hari raya Idul Fitri adalah bukti terjadinya pola akulturasi dalam hubungan antar etnis di Indonesia. Pola akulturasi terbentuk bila...",
+            options: [
+                "A. Suatu kelompok etnis tertentu berinteraksi secara intensif dengan kelompok etnis asing yang lambat laun unsur-unsur budaya asing tersebut diterima dan diolah ke dalam budayanya sendiri tanpa menyebabkan hilangnya identitas budaya aslinya",
+                "B. Suatu kelompok etnis saling bergaul langsung secara intensif dengan kelompok etnis lain sehingga budaya dari kedua kelompok etnis berubah sifatnya yang khas menjadi unsur-unsur kebudayaan campuran",
+                "C. Terjadinya percampuran budaya yang diikuti dengan semakin melemahnya identitas budaya aslinya masing-masing",
+                "D. Suatu kelompok etnis tertentu menjalankan kebiasaan yang dilakukan etnis lain dan menjadikan kebudayaan tersebut sebagai milik bersama"
+            ],
+            correct: 0,
+            explanation: "Akulturasi terjadi ketika unsur budaya asing diterima dan diolah ke dalam budaya sendiri tanpa menghilangkan identitas asli."
+        }, {
+            id: 7,
+            question: "Bukti sejarah menunjukkan bahwa hubungan antar etnik di Indonesia diawali dari...",
+            options: [
+                "A. Hubungan dagang yang dilakukan antar kerajaan-kerajaan di nusantara",
+                "B. Ditemukannya ilmu dan teknologi perkapalan serta navigasi yang baik",
+                "C. Mulai dikembangkannya pertanian pada masa kerajaan-kerajaan di nusantara",
+                "D. Munculnya Kerajaan maritim yang cukup kuat saat itu di nusantara"
+            ],
+            correct: 0,
+            explanation: "Hubungan antar etnik di Indonesia diawali dari hubungan dagang antar kerajaan di nusantara."
+        }, {
+            id: 8,
+            question: "Pemerintah Indonesia melalui Badan Pusat Statistik (BPS) mengembangkan indeks ketimpangan gender (IKG). IKG digunakan untuk...",
+            options: [
+                "A. Mengukur tingkat ketidaksetaraan gender",
+                "B. Menggambarkan kondisi ketidakadilan gender",
+                "C. Menggambarkan kerugian pencapaian pembangunan manusia akibat adanya ketidaksetaraan gender",
+                "D. Mengukur angka partisipasi perempuan dan laki-laki dalam pasar kerja"
+            ],
+            correct: 2,
+            explanation: "IKG menggambarkan kerugian pencapaian pembangunan manusia akibat ketidaksetaraan gender."
+        }, {
+            id: 9,
+            question: "Pluralitas agama dan kepercayaan suatu masyarakat dilihat dari...",
+            options: [
+                "A. Keberagaman kepercayaan yang diyakini, dan agama yang dibentuk dengan cara berperilaku atau tradisi beragama yang dilakukan setiap anggota masyarakatnya",
+                "B. Keberagaman agama yang dianut dan kepercayaan yang diyakini setiap anggota masyarakatnya",
+                "C. Keberagaman agama dan kepercayaan yang dianut masyarakatnya, baik agama dan kepercayaan yang berasal dari dalam maupun luar masyarakat tersebut",
+                "D. Keberagaman agama dan kepercayaan dari tiap-tiap suku bangsa yang dianut masyarakat tersebut"
+            ],
+            correct: 1,
+            explanation: "Pluralitas agama dilihat dari keberagaman agama dan kepercayaan yang dianut setiap anggota masyarakat."
+        }, {
+            id: 10,
+            question: "Masyarakat dalam pandangan konflik adalah...",
+            options: [
+                "A. Sekumpulan individu yang hidup bersama dalam suatu wilayah, berinteraksi, dan memiliki kesamaan budaya norma, nilai, serta tujuan yang sama",
+                "B. Tempat bertemunya kelompok-kelompok yang memiliki kebutuhan dan kepentingannya yang berbeda, dan seringkali harus diperjuangkan",
+                "C. Suatu jaringan kelompok manusia yang bekerja sama secara terorganisasi, berdasarkan seperangkat aturan dan nilai yang dianut oleh sebagian besar anggota masyarakat tersebut",
+                "D. Suatu sistem sosial yang anggotanya dihasilkan melalui proses reproduksi dan menjadi bagian dari sistem itu melalui proses sosialisasi"
+            ],
+            correct: 1,
+            explanation: "Pandangan konflik melihat masyarakat sebagai tempat bertemunya kelompok dengan kepentingan berbeda yang harus diperjuangkan."
+        }, {
+            id: 11,
+            question: "Indikator yang digunakan untuk mengukur tingkat integrasi normatif adalah...",
+            options: [
+                "A. Frekuensi dan skala konflik antar kelompok budaya, jumlah lembaga yang mampu menghasilkan cross cutting afiliation, jumlah lembaga yang bersifat sektarian, jumlah gerakan 'civil society' yang nasionalis dan asimilasi budaya",
+                "B. Frekuensi dan skala konflik antar kelompok agama, jumlah lembaga yang mampu menghasilkan cross cutting afiliation, jumlah lembaga yang bersifat sekuler, jumlah gerakan 'civil society' yang berwawasan nasionalis dan asimilasi budaya",
+                "C. Frekuensi dan skala konflik antar kelompok agama, jumlah lembaga yang mampu mengangkat isu budaya dan agama, jumlah lembaga yang bersifat sekularitas, jumlah gerakan 'civil society' yang berwawasan nasional, dan asimilasi budaya",
+                "D. Jumlah penduduk di wilayah konflik, jumlah wilayah yang pernah mengalami konflik antar etnik, jumlah lembaga yang mampu menghasilkan cross cutting afiliation, jumlah gerakan 'civil society' yang berwawasan nasionalis dan asimilasi budaya"
+            ],
+            correct: 0,
+            explanation: "Indikator integrasi normatif mencakup frekuensi konflik antar budaya, lembaga cross cutting afiliation, lembaga sektarian, dan gerakan civil society nasionalis."
+        }, {
+            id: 12,
+            question: "Walaupun keberagaman di Indonesia sudah ada sejak dari kerajaan-kerajaan pra-Islam hingga periode kolonial Belanda, tapi pluralisme di Indonesia baru mulai diperkenalkan oleh J.S. Furnivall pada masa kolonial Belanda. Saat itu Furnivall melihat masyarakat Indonesia sebagai masyarakat yang...",
+            options: [
+                "A. Memiliki keberagaman agama suku bangsa, dan ras",
+                "B. Terdiri atas berbagai kebudayaan dan tradisi yang dijalankan masyarakat Indonesia",
+                "C. Berdiri dari dua atau lebih elemen atau tatanan sosial yang hidup berdampingan dan berbaur dalam satu ikatan politik",
+                "D. Terdiri dari dua atau lebih elemen atau tatanan sosial yang hidup berdampingan, namun tanpa membaur dalam satu unit politik"
+            ],
+            correct: 3,
+            explanation: "Furnivall melihat masyarakat Indonesia terdiri dari elemen sosial yang hidup berdampingan tanpa membaur dalam satu unit politik."
+        }, {
+            id: 13,
+            question: "Perkembangan etnisitas di Indonesia diawali dari kebijakan etnisitas pada masa Hindia Belanda di nusantara. Saat itu, kolonial Belanda menjalankan politik etnisitas sebagai...",
+            options: [
+                "A. Strategi dan kebijakan etnisitas yang bertalian dengan kebijakan stratifikasi sosial masyarakat",
+                "B. Alat untuk membatasi hubungan antara etnis pribumi dengan etnis Tionghoa",
+                "C. Alat untuk melakukan mengurangi pola segregasi pada masyarakat pribumi",
+                "D. Kebijakan etnisitas yang memisahkan antara ikatan kesukuan dengan agama"
+            ],
+            correct: 0,
+            explanation: "Politik etnisitas Belanda merupakan strategi yang bertalian dengan kebijakan stratifikasi sosial masyarakat."
+        }, {
+            id: 14,
+            question: "Frederich Barth menjelaskan konsep etnis sebagai...",
+            options: [
+                "A. Kelompok sosial yang ada di dalam sistem sosial atau kebudayaan yang mempunyai arti atau kedudukan tertentu karena keturunan, adat, agama, bahasa dan sebagainya",
+                "B. Suatu kelompok yang karena kesamaan ras, agama, asal usul bangsa, ataupun kombinasi dari kategori tersebut terikat pada sistem nilai budayanya",
+                "C. Konsep yang diciptakan oleh masyarakat berdasarkan ciri khas sosial yang dimiliki sekelompok masyarakat yang membedakannya dengan kelompok masyarakat yang lain",
+                "D. Kelompok sosial yang didasarkan atas budaya yang sama"
+            ],
+            correct: 1,
+            explanation: "Barth mendefinisikan etnis sebagai kelompok yang terikat pada sistem nilai budaya karena kesamaan ras, agama, asal usul bangsa, atau kombinasinya."
+        }, {
+            id: 15,
+            question: "Ketimpangan dalam masyarakat terjadi karena...",
+            options: [
+                "A. Negara tidak memberikan hak ekonomi yang sama bagi semua orang",
+                "B. Tiap-tiap orang atau kelompok memiliki perbedaan kemampuan dan kesempatan untuk memperoleh sumber daya",
+                "C. Tiap-tiap orang atau kelompok memiliki tingkat motivasi dan kemampuan yang berbeda untuk memperoleh sumber daya",
+                "D. Daya sumber daya ekonomi terbatas dan harus diperebutkan"
+            ],
+            correct: 1,
+            explanation: "Ketimpangan terjadi karena perbedaan kemampuan dan kesempatan setiap orang/kelompok dalam memperoleh sumber daya."
+        }, {
+            id: 16,
+            question: "Pandangan perspektif fungsional tentang masyarakat adalah...",
+            options: [
+                "A. Sekumpulan individu yang hidup bersama dalam suatu wilayah, berinteraksi, dan memiliki kesamaan budaya norma, nilai, serta tujuan yang sama",
+                "B. Suatu sistem sosial yang anggotanya dihasilkan melalui proses reproduksi dan menjadi bagian dari sistem itu melalui proses sosialisasi",
+                "C. Suatu sistem yang unsur-unsurnya saling terkait dalam suatu pola keteraturan tertentu dan tiap unsur yang memiliki fungsi yang khusus bagi keberlangsungan sistem yang bersangkutan",
+                "D. Sekumpulan individu yang hidup bersama dalam suatu wilayah yang secara konsisten menjalankan nilai dan norma yang sama"
+            ],
+            correct: 2,
+            explanation: "Perspektif fungsional melihat masyarakat sebagai sistem dengan unsur yang saling terkait dan masing-masing memiliki fungsi khusus."
+        }, {
+            id: 17,
+            question: "Pada masa kolonial Belanda, beberapa golongan pribumi priyayi mendapat kesempatan belajar ke Belanda dengan beasiswa terbatas dari pemerintah Belanda. Sekarang ini, semua orang Indonesia dari berbagai kelas sosial memiliki kesempatan untuk dapat belajar di luar negeri dengan berbagai beasiswa yang disediakan oleh negara maupun negara lain atau lembaga swasta pemberi beasiswa. Bahkan ada juga yang belajar dari luar negeri dengan biaya sendiri. Kondisi ini memberikan dampak yang positif bagi negara Indonesia, yaitu...",
+            options: [
+                "A. Meningkatkan perekonomian nasional",
+                "B. Memperbaiki demokrasi Indonesia",
+                "C. Peningkatan kualitas sumber daya manusia",
+                "D. Memberikan berbagai pilihan hidup yang lebih beragam"
+            ],
+            correct: 2,
+            explanation: "Akses pendidikan ke luar negeri memberikan dampak positif berupa peningkatan kualitas sumber daya manusia."
+        }, {
+            id: 18,
+            question: "Kompleksitas struktur sosial masyarakat Indonesia dapat dilihat dari tingginya diferensiasi sosial dan banyaknya pelapisan sosial dalam diferensiasi sosial tersebut. Diferensiasi sosial yang ada pada masyarakat Indonesia dapat kita lihat dari...",
+            options: [
+                "A. Keberagaman pendidikan, pekerjaan dan kekayaan",
+                "B. Keberagaman pekerjaan, pendidikan, agama, etnis dan gender",
+                "C. Keberagaman pekerjaan, pendapatan, kekayaan dan kepemilikan",
+                "D. Keberagaman pendidikan, pendapatan, gender, dan kekayaan"
+            ],
+            correct: 1,
+            explanation: "Diferensiasi sosial di Indonesia terlihat dari keberagaman pekerjaan, pendidikan, agama, etnis, dan gender."
+        }, {
+            id: 19,
+            question: "Dalam perkembangannya perubahan sosial budaya yang terjadi di Indonesia secara ekonomi mendorong pergerakan sosial Indonesia ke arah sektor jasa. Hal ini merupakan dampak dari berubahnya makna nilai jasa di kalangan masyarakat, yaitu...",
+            options: [
+                "A. Semakin rendahnya nilai jasa di Indonesia",
+                "B. Jasa tidak lagi menjadi aspek sosial budaya dalam masyarakat",
+                "C. Jasa sudah tidak lagi dimaknai sebagai nilai yang melekat pada tindakan sosial tapi telah dinilai secara ekonomi",
+                "D. Jasa menjadi komoditi yang masuk dalam sistem produksi ekonomi Indonesia"
+            ],
+            correct: 2,
+            explanation: "Nilai jasa berubah dari nilai sosial menjadi nilai ekonomi, mendorong pergerakan ke sektor jasa."
+        }, {
+            id: 20,
+            question: "Agama Hindu masuk ke Indonesia pada abad ke-4 karena...",
+            options: [
+                "A. Hubungan baik antara Kerajaan Kutai dan kerajaan Kertanegara dengan pedagang dari India Selatan berawal dari hubungan dagang hingga raja mengadaptasi konsep-konsep ajaran agama Hindu",
+                "B. Dibukanya jalur perdagangan antara Cina dan Hindia",
+                "C. Dibawa oleh para pedagang dari India yang melewati jalur perdagangan di nusantara",
+                "D. Hubungan yang kurang baik antara Kerajaan Kutai dan kerajaan Kertanegara yang memungkinkan masuknya pengaruh agama Hindu di kedua kerajaan tersebut"
+            ],
+            correct: 2,
+            explanation: "Agama Hindu masuk ke Indonesia dibawa oleh pedagang dari India melalui jalur perdagangan di nusantara."
+        }, {
+            id: 21,
+            question: "Dalam pendekatan struktur fungsional dari antropologi sosial konsep struktur sosial mengandung unsur relasi sosial yang berlaku sebagai kenyataan, atau relasi sosial yang konkret, yang meliputi role expectations dan ideal pattern. Pengertian role expectation dalam konsep struktur sosial adalah...",
+            options: [
+                "A. Peran yang diharapkan seseorang",
+                "B. Peran yang harus diraih seseorang",
+                "C. Tingkah laku yang diharapkan secara timbal balik",
+                "D. Tingkah laku yang harus dijalankan seseorang dalam masyarakatnya"
+            ],
+            correct: 2,
+            explanation: "Role expectation adalah tingkah laku yang diharapkan secara timbal balik dalam struktur sosial."
+        }, {
+            id: 22,
+            question: "Di Indonesia, periode baby boom diidentifikasikan berlangsung dari sekitar tahun 1960 hingga 1970-an. Di mana angka kelahiran sangat tinggi. Tapi pada masa sekarang ini, tingkat kelahiran di Indonesia makin berkurang. Akan tetapi anak-anak yang lahir pada tahun 1970-an kini justru membawa masalah baru yaitu...",
+            options: [
+                "A. Tingginya tingkat pengangguran",
+                "B. Peningkatan jumlah penduduk lansia",
+                "C. Tingginya angka ketergantungan",
+                "D. Tingginya dana pensiun yang harus dialokasikan oleh negara"
+            ],
+            correct: 1,
+            explanation: "Generasi baby boom 1970-an kini memasuki usia lanjut, menyebabkan peningkatan jumlah penduduk lansia."
+        }, {
+            id: 23,
+            question: "Undang-undang Republik Indonesia nomor 22 tahun 1999 tentang pemerintah daerah merupakan tonggak awal pelaksanaan otonomi daerah yang lebih luas di Indonesia. Dalam UU tersebut disebutkan bahwa...",
+            options: [
+                "A. Sistem pemerintahan negara kesatuan Republik Indonesia menurut undang-undang dasar 1945 memberikan keleluasaan kepada daerah untuk menyelenggarakan otonomi daerah",
+                "B. Pemerintah Daerah hanya dapat memperoleh kewenangan mengatur pembangunan sosial budaya di daerahnya",
+                "C. Pemerintah pusat memberikan sebagian wewenangnya kepada pemerintah daerah untuk ikut serta dalam perencanaan pembangunan di daerah",
+                "D. Pemerintah Daerah hanya dapat menjalankan pengelolaan pembangunan ekonomi daerahnya dengan tetap bertanggung jawab pada pemerintah pusat"
+            ],
+            correct: 0,
+            explanation: "UU No. 22/1999 memberikan keleluasaan kepada daerah untuk menyelenggarakan otonomi daerah."
+        }, {
+            id: 24,
+            question: "Berikut yang dimaksud dengan perspektif gender sebagai konstruksi sosial adalah...",
+            options: [
+                "A. Gagasan yang memandang bahwa jenis kelamin bukanlah ditentukan secara biologis tapi ditentukan oleh masyarakat",
+                "B. Gagasan yang memandang bahwa peran, perilaku, dan karakter laki-laki dan perempuan tidak ditentukan secara biologis, tapi dibangun secara sosial oleh masyarakat",
+                "C. Gagasan tentang perbedaan antara laki-laki dan perempuan yang ditentukan secara biologis dan disahkan dalam hukum positif yang dibuat oleh masyarakat",
+                "D. Gagasan yang membedakan jenis kelamin antara laki-laki dan perempuan yang ditentukan oleh hukum yang berlaku dalam masyarakat"
+            ],
+            correct: 1,
+            explanation: "Gender sebagai konstruksi sosial berarti peran dan karakter gender dibangun secara sosial, bukan ditentukan biologis."
+        }, {
+            id: 25,
+            question: "Parsudi Suparlan seorang ahli antropologi menjelaskan bahwa pengertian agama adalah...",
+            options: [
+                "A. Seperangkat aturan yang mengatur hubungan manusia dengan dunia gaib, berlaku untuk semua kepercayaan dan aliran kepercayaan",
+                "B. Tata kaidah yang berkait erat dengan kegiatan spiritual seseorang",
+                "C. Religi yang diakui oleh negara Republik Indonesia",
+                "D. Ajaran yang menghubungkan antara manusia dengan Tuhan"
+            ],
+            correct: 0,
+            explanation: "Menurut Parsudi Suparlan, agama adalah seperangkat aturan yang mengatur hubungan manusia dengan dunia gaib."
+        }, {
+            id: 26,
+            question: "Berikut yang menjadi komponen dalam upacara keagamaan adalah...",
+            options: [
+                "A. Tempat upacara, benda-benda atau alat upacara, pemimpin upacara agama dan peserta upacara/umat",
+                "B. Tempat upacara, benda atau alat-alat upacara, pemimpin upacara, dan doa-doa yang harus dibacakan saat upacara",
+                "C. Tempat upacara, waktu upacara, benda atau alat-alat upacara, serta orang-orang yang melakukan upacara dan yang memimpin upacara",
+                "D. Tempat upacara, waktu upacara, benda atau alat-alat upacara, dan pemuka agama yang menjadi pemimpin upacara"
+            ],
+            correct: 0,
+            explanation: "Komponen upacara keagamaan meliputi tempat, benda/alat upacara, pemimpin upacara, dan peserta/umat."
+        }, {
+            id: 27,
+            question: "Sumber dari terjadinya ketimpangan sosial pada masyarakat Indonesia adalah ketimpangan...",
+            options: [
+                "A. Pendidikan dan pendapatan",
+                "B. Ekonomi dan pendidikan",
+                "C. Kekayaan dan kepemilikan material",
+                "D. Kepemilikan material dan kekuasaan"
+            ],
+            correct: 1,
+            explanation: "Sumber ketimpangan sosial di Indonesia adalah ketimpangan ekonomi dan pendidikan."
+        }, {
+            id: 28,
+            question: "Ruang lingkup pembahasan demokrasi tidaknya mencakup beberapa aspek penting salah satunya adalah kekuasaan. Secara sosiologi kekuasaan dijelaskan sebagai...",
+            options: [
+                "A. Kewenangan yang diberikan masyarakat kepada pemimpin yang dipilih berdasarkan konstitusi",
+                "B. Kemampuan untuk meminta pihak lain untuk mencapai tujuan yang diinginkan",
+                "C. Kewenangan yang diberikan masyarakat kepada pemimpin yang dipilih melalui pemilihan umum",
+                "D. Kemampuan untuk memaksa pihak lain untuk mencapai tujuan yang diinginkan"
+            ],
+            correct: 3,
+            explanation: "Secara sosiologi, kekuasaan adalah kemampuan untuk memaksa pihak lain mencapai tujuan yang diinginkan."
+        }, {
+            id: 29,
+            question: "Secara historis ideologi gender di Indonesia dibentuk oleh...",
+            options: [
+                "A. Kepercayaan budaya tradisional dan ajaran agama",
+                "B. Ajaran agama Islam dan kehidupan zaman kerajaan",
+                "C. Para pedagang dari Arab dan Gujarat yang masuk ke Indonesia",
+                "D. Kebudayaan asing yang masuk ke Indonesia"
+            ],
+            correct: 0,
+            explanation: "Ideologi gender di Indonesia secara historis dibentuk oleh kepercayaan budaya tradisional dan ajaran agama."
+        }, {
+            id: 30,
+            question: "Pengertian good governance dalam peraturan pemerintah nomor 101 tahun 2000 dijelaskan sebagai...",
+            options: [
+                "A. Kepemerintahan yang dapat menerapkan prinsip-prinsip profesionalisme, akuntabilitas, transparansi, pelayanan prima, demokrasi, efisiensi, efektivitas, dan supremasi hukum sesuai dengan keahliannya",
+                "B. Kepemerintahan dan lembaga negara lainnya yang menerapkan prinsip-prinsip kenegaraan yang baik dalam urusan pekerjaan utamanya saja",
+                "C. Kepemerintahan yang tidak harus selalu menerapkan prinsip-prinsip profesionalisme, akuntabilitas, transparansi, pelayanan prima, demokrasi, efisiensi, efektivitas dan supremasi hukum dalam pekerjaannya",
+                "D. Kepemerintahan yang menerapkan prinsip-prinsip profesionalisme, akuntabilitas, transparansi, pelayanan prima, demokrasi, efisiensi, efektivitas, supremasi hukum dan dapat diterima oleh seluruh masyarakat"
+            ],
+            correct: 0,
+            explanation: "Good governance adalah kepemerintahan yang menerapkan prinsip profesionalisme, akuntabilitas, transparansi, pelayanan prima, demokrasi, efisiensi, efektivitas, dan supremasi hukum."
+        }, {
+            id: 31,
+            question: "Pengertian perubahan sistem sosial budaya adalah...",
+            options: [
+                "A. Kondisi perubahan pada tindakan sosial, interaksi sosial, struktur sosial, dan institusi sosial suatu masyarakat mendasari perubahan pada pandangan hidup, keyakinan, nilai, norma, aturan atau hukum, dan adat istiadat masyarakat yang bersangkutan",
+                "B. Kondisi terjadinya perubahan pada pandangan hidup, keyakinan, nilai, norma, aturan atau hukum, dan adat istiadat yang mendasari perubahan pada tindakan sosial, interaksi sosial, dan institusi sosial suatu masyarakat",
+                "C. Kondisi terjadinya perubahan pada pandangan hidup, keyakinan, nilai, norma, aturan atau hukum, dan adat istiadat yang mendasari perubahan pada tindakan sosial, interaksi sosial, struktur sosial, dan institusi sosial suatu masyarakat, dan begitu juga sebaliknya",
+                "D. Kondisi perubahan yang terjadi pada pola perilaku dan budaya suatu masyarakat"
+            ],
+            correct: 2,
+            explanation: "Perubahan sistem sosial budaya adalah perubahan pada pandangan hidup, keyakinan, nilai, norma, aturan, dan adat istiadat yang mendasari perubahan pada tindakan, interaksi, struktur, dan institusi sosial, dan sebaliknya."
+        }, {
+            id: 32,
+            question: "Pengertian konsep ketidaksetaraan gender mengacu pada...",
+            options: [
+                "A. Distribusi kekuasaan, sumber daya, dan peluang yang tidak merata antara laki-laki dan perempuan di berbagai bidang kehidupan",
+                "B. Peluang untuk mendapatkan kekuasaan dan sumber daya laki-laki yang lebih besar dibandingkan perempuan",
+                "C. Tidak adanya kesempatan yang sama bagi perempuan untuk mendapatkan kekuasaan dan wewenang dalam masyarakat",
+                "D. Perlakuan tidak adil terhadap perempuan dalam berbagai segi kehidupan"
+            ],
+            correct: 0,
+            explanation: "Ketidaksetaraan gender adalah distribusi kekuasaan, sumber daya, dan peluang yang tidak merata antara laki-laki dan perempuan."
+        }, {
+            id: 33,
+            question: "Salah satu indikator yang digunakan untuk mengukur tingkat integrasi fungsional adalah proporsi uang beredar. Pengertian uang beredar dalam indikator integrasi fungsional adalah...",
+            options: [
+                "A. Jumlah yang dimiliki negara baik yang ada di dalam negeri maupun di luar negeri",
+                "B. Jumlah uang yang beredar di tangan masyarakat, baik yang ada di dalam maupun luar negeri",
+                "C. Jumlah uang yang beredar di tangan masyarakat maupun yang tersimpan di dalam bank, baik yang ada di dalam maupun luar negeri",
+                "D. Seluruh uang yang berada di tangan masyarakat dan sektor perbankan yang digunakan untuk transaksi dan kegiatan ekonomi"
+            ],
+            correct: 3,
+            explanation: "Uang beredar adalah seluruh uang di tangan masyarakat dan sektor perbankan untuk transaksi dan kegiatan ekonomi."
+        }, {
+            id: 34,
+            question: "Berikut yang merupakan asumsi dasar pendekatan interaksionisme simbolik dalam melihat masyarakat, yaitu...",
+            options: [
+                "A. Tiap unsur masyarakat memberikan sumbangan pada disintegrasi dan perubahan sosial",
+                "B. Realitas yang terjadi dalam masyarakat dibentuk oleh interaksi antar individu di masyarakat tersebut",
+                "C. Setiap struktur sosial berfungsi yang berdasarkan atas konsensus nilai di kalangan para anggotanya",
+                "D. Kemampuan berpikir manusia dibentuk oleh dirinya sendiri"
+            ],
+            correct: 1,
+            explanation: "Interaksionisme simbolik melihat realitas masyarakat dibentuk oleh interaksi antar individu."
+        }, {
+            id: 35,
+            question: "Perbedaan pengertian antara pluralitas dan pluralisme, yaitu...",
+            options: [
+                "A. Pluralitas yang merupakan pemberian atau anugerah Tuhan, pluralisme adalah terbentuk secara alamiah di dalam masyarakat yang beragam",
+                "B. Pluralitas adalah sesuatu yang bersifat alami, sedangkan pluralisme adalah sesuatu yang bersifat ilmiah yang hanya ada dalam gagasan manusia",
+                "C. Pluralitas merupakan pemberian atau anugerah Tuhan, sedangkan pluralisme adalah sebuah 'prestasi' bersama dari berbagai kelompok agama, etnis dan budaya yang berlainan untuk menciptakan sebuah 'masyarakat bersama'",
+                "D. Pluralitas terbentuk karena manusia karena sedangkan pluralisme merupakan pemberian atau anugerah Tuhan hingga terbentuk 'masyarakat bersama'"
+            ],
+            correct: 2,
+            explanation: "Pluralitas adalah anugerah Tuhan berupa keberagaman, sedangkan pluralisme adalah prestasi bersama untuk menciptakan masyarakat bersama."
+        }, {
+            id: 36,
+            question: "Integrasi koersif dari dimensi politik adalah...",
+            options: [
+                "A. Integrasi yang berdasarkan pada hubungan saling membutuhkan untuk mendapatkan kekuasaan",
+                "B. Integrasi yang berlandaskan pada kekuatan (power) sehingga semua unsur yang ada akan terintegrasi secara paksa",
+                "C. Integrasi yang terjadi karena adanya kesepakatan atas suatu nilai dasar yang sama",
+                "D. Integrasi antar individu dan atau kelompok politik yang ada di masyarakat atas nilai-nilai politik yang sama"
+            ],
+            correct: 1,
+            explanation: "Integrasi koersif berlandaskan pada kekuatan (power) sehingga unsur terintegrasi secara paksa."
+        }, {
+            id: 37,
+            question: "Pengertian sistem sosial budaya adalah...",
+            options: [
+                "A. Bekerjanya komponen sosial dan budaya secara terpisah dalam suatu sistem",
+                "B. Bersatunya komponen sosial dan budaya dalam suatu lingkungan sistem sosial budaya",
+                "C. Hubungan saling keterkaitan dan mempengaruhi antara sistem sosial dan sistem budaya yang secara bersama-sama ada menggerakkan masyarakat",
+                "D. Sistem yang mengatur tindakan dan perilaku masyarakat berdasarkan kebudayaannya"
+            ],
+            correct: 2,
+            explanation: "Sistem sosial budaya adalah hubungan saling keterkaitan dan mempengaruhi antara sistem sosial dan sistem budaya yang menggerakkan masyarakat."
+        }, {
+            id: 38,
+            question: "Suatu masyarakat yang telah terintegrasi dengan baik tetap akan mengalami masalah dalam integrasinya sehingga integrasi yang sudah terbentuk akan mengalami perubahan. Secara teoretis proses perubahan integrasi akan terjadi dalam tiga tahap, yaitu...",
+            options: [
+                "A. Integrasi yang akan mengalami masalah dan muncul dorongan untuk berubah, lalu terbentuklah reintegrasi dari hasil kesepakatan-kesepakatan baru",
+                "B. Integrasi yang mapan akan mengalami masalah dan muncul dorongan untuk berubah, lalu akan terjadi disintegrasi dan berlanjut hingga terjadi reintegrasi sosial yang baru berdasarkan kesepakatan-kesepakatan baru",
+                "C. Integrasi yang mapan mengalami masalah lalu terjadilah disintegrasi dengan berbagai bentuk",
+                "D. Integrasi yang mapan mengalami masalah, lalu terjadilah disintegrasi dengan berbagai bentuk, hingga kemudian memperlemah integrasi yang telah ada sebelumnya"
+            ],
+            correct: 1,
+            explanation: "Proses perubahan integrasi: integrasi mapan → masalah → disintegrasi → reintegrasi baru berdasarkan kesepakatan baru."
+        }, {
+            id: 39,
+            question: "Nilai-nilai yang ada di dalam masyarakat terkait dengan struktur budayanya masing-masing. Sehingga untuk mempelajari kebudayaan dari suatu masyarakat, kita harus...",
+            options: [
+                "A. Berinteraksi dengan anggota masyarakat tersebut",
+                "B. Hidup bersama di dalam masyarakat tersebut",
+                "C. Melakukan penelitian di wilayah mereka",
+                "D. Mempelajari orientasi nilai yang berlaku di masyarakat tersebut"
+            ],
+            correct: 3,
+            explanation: "Untuk mempelajari kebudayaan suatu masyarakat, kita harus mempelajari orientasi nilai yang berlaku di masyarakat tersebut."
+        }, {
+            id: 40,
+            question: "Pancasila menjadi pandangan hidup bagi bangsa Indonesia karena...",
+            options: [
+                "A. Menjadi cara bagi bangsa Indonesia dalam memandang dirinya sebagai masyarakat suatu bangsa",
+                "B. Menjadi keyakinan yang paling mendasar yang menjadi pedoman berpikir dan bertindak seluruh bangsa Indonesia",
+                "C. Menjadi bagian dari milik bersama bangsa Indonesia",
+                "D. Merupakan hasil kesepakatan para pendiri bangsa melalui Badan Penyelidik Usaha Persiapan Kemerdekaan Indonesia atau BPUPKI dan Panitia Sembilan"
+            ],
+            correct: 1,
+            explanation: "Pancasila menjadi pandangan hidup karena menjadi keyakinan mendasar sebagai pedoman berpikir dan bertindak seluruh bangsa."
+        }, {
+            id: 41,
+            question: "Kerja bakti yang biasa dilakukan warga di lingkungan tempat kita tinggal dapat juga dilihat sebagai sistem sosial. Termasuk dalam sistem sosial karena di dalam kerja bakti tersebut terdapat...",
+            options: [
+                "A. Ketua kelompok yang mengatur pembagian tugas antara anggota masyarakat yang terlibat",
+                "B. Sistem yang mengatur beragam aktor individual berinteraksi satu sama lain yang setiap interaksinya dibatasi oleh nilai dan norma yang menjaga agar kehidupan bersama dapat berjalan dengan baik",
+                "C. Ikatan yang kuat antara individu secara emosional sehingga mereka mampu menjalankan peran dan tanggung jawab bersama",
+                "D. Kesadaran dari para anggotanya untuk ikut aktif terlibat dalam kegiatan lingkungan di tempat tinggal mereka"
+            ],
+            correct: 1,
+            explanation: "Kerja bakti sebagai sistem sosial karena ada interaksi antar aktor yang dibatasi nilai dan norma untuk kehidupan bersama yang baik."
+        }, {
+            id: 42,
+            question: "Pada masa Orde Baru, pembangunan yang terpusat di Pulau Jawa menyebabkan arus migrasi ke pulau Jawa yang cukup tinggi. Hal ini mempengaruhi melemahnya integrasi fungsional di Indonesia karena...",
+            options: [
+                "A. Menguatnya jawaisasi",
+                "B. Menguatnya tingkat ketergantungan ekonomi penduduk di pulau Jawa dengan penduduk di luar pulau Jawa",
+                "C. Melemahnya tingkat ketergantungan ekonomi penduduk di pulau Jawa dengan penduduk di luar pulau Jawa",
+                "D. Perekonomian di Pulau Jawa lebih baik dari di luar Jawa"
+            ],
+            correct: 2,
+            explanation: "Migrasi ke Jawa melemahkan integrasi fungsional karena melemahnya ketergantungan ekonomi antara Jawa dan luar Jawa."
+        }, {
+            id: 43,
+            question: "Pengertian sistem budaya adalah...",
+            options: [
+                "A. Sistem gagasan yang saling terkait satu sama lain, dan menjadi milik suatu masyarakat melalui proses akulturasi",
+                "B. Berbagai nilai dan norma yang mengatur berjalannya suatu sistem",
+                "C. Proses bekerjanya suatu sistem yang digerakkan oleh gagasan-gagasan anggotanya",
+                "D. Proses penyesuaian alam pikiran dan sikap individu dengan sistem norma, adat, dan peraturan-peraturan yang hidup dalam masyarakat"
+            ],
+            correct: 0,
+            explanation: "Sistem budaya adalah sistem gagasan yang saling terkait dan menjadi milik masyarakat melalui proses akulturasi."
+        }, {
+            id: 44,
+            question: "Parsons menguraikan sejumlah prasyarat fungsional bagi sistem sosial salah satunya adalah bahwa sistem sosial harus terstruktur agar...",
+            options: [
+                "A. Dapat bertahan",
+                "B. Dapat beroperasi dengan sistem yang lain",
+                "C. Dapat memenuhi kebutuhan proporsi kebutuhan aktor-aktornya",
+                "D. Menimbulkan partisipasi yang memadai dari anggotanya"
+            ],
+            correct: 1,
+            explanation: "Menurut Parsons, sistem sosial harus terstruktur agar dapat beroperasi dengan sistem yang lain (teori AGIL)."
+        }, {
+            id: 45,
+            question: "Pada masa orde lama, pemerintah mencoba menanamkan integrasi normatif dengan cara...",
+            options: [
+                "A. Mencanangkan jargon nasakom yang bertujuan untuk menyatukan berbagai kekuatan politik dan ideologi",
+                "B. Mensosialisasikan nilai-nilai Pancasila sebagai nilai-nilai dasar dalam kehidupan berbangsa dan bernegara",
+                "C. Diresmikannya Bhinneka Tunggal Ika sebagai semboyan bangsa Indonesia menyatukan berbagai perbedaan di Indonesia",
+                "D. Menetapkan UUD 1945 sebagai dasar hukum dan landasan utama bagi seluruh peraturan perundang-undangan di Indonesia"
+            ],
+            correct: 0,
+            explanation: "Pada masa Orde Lama, integrasi normatif ditanamkan melalui jargon Nasakom untuk menyatukan kekuatan politik dan ideologi."
+        }, {
+            id: 46,
+            question: "Kebudayaan Betawi merupakan kebudayaan terbentuk dari proses asimilasi berbagai unsur budaya, seperti Jawa, Cina, Belanda atau Portugis. Asimilasi terjadi ketika...",
+            options: [
+                "A. Terjadi konsensus bersama antar kelompok budaya yang berbeda untuk membentuk budaya baru secara bersama",
+                "B. Masyarakat yang melatarbelakangi budaya yang berbeda hidup bersama dalam suatu wilayah dan mengembangkan kebudayaannya masing-masing",
+                "C. Masyarakat dengan latar belakang budaya yang berbeda bergaul langsung secara intensif dengan waktu yang lama, sehingga mengurangi perbedaan antar kelompok budaya tersebut",
+                "D. Masyarakat dengan latar belakang budaya yang berbeda membentuk budaya dominan secara bersama tanpa menghilangkan kebudayaan asli mereka sendiri"
+            ],
+            correct: 2,
+            explanation: "Asimilasi terjadi ketika kelompok budaya berbeda bergaul intensif dalam waktu lama sehingga perbedaan antar kelompok berkurang."
+        }, {
+            id: 47,
+            question: "Parsudi Suparlan menjelaskan pengertian multikulturalisme sebagai bentuk ideologi yang...",
+            options: [
+                "A. Menekankan pada pengakuan hak politik dari kelompok-kelompok masyarakat yang berbeda",
+                "B. Menekankan pada perbedaan kebudayaan",
+                "C. Tidak memandang perbedaan di antara kelompok-kelompok kebudayaan di dalam masyarakat",
+                "D. Menekankan pengakuan dan penghargaan pada kesederajatan perbedaan kebudayaan"
+            ],
+            correct: 3,
+            explanation: "Multikulturalisme menurut Parsudi Suparlan adalah ideologi yang menekankan pengakuan dan penghargaan pada kesederajatan perbedaan kebudayaan."
+        }, {
+            id: 48,
+            question: "Dalam masyarakat Indonesia, agama dipahami sebagai...",
+            options: [
+                "A. Sistem keyakinan yang dianut suatu kelompok atau masyarakat yang tidak hanya diwujudkan untuk menginterpretasi dan merespon apa yang dirasa dan diyakini sebagai sesuatu yang gaib dan suci",
+                "B. Seperangkat aturan yang mengatur hubungan manusia dengan Tuhan, dengan manusia lain dan dengan lingkungan, dimana manusia itu berada yang resmi diakui oleh negara",
+                "C. Satuan-satuan keyakinan lainnya yang ada dan hidup dalam masyarakat",
+                "D. Sistem kepercayaan yang dianggap sebagai bayang-bayang manusia tentang bentuk dunia, alam gaib, hidup, mati dan sebagainya"
+            ],
+            correct: 1,
+            explanation: "Agama di Indonesia dipahami sebagai seperangkat aturan yang mengatur hubungan manusia dengan Tuhan, sesama, dan lingkungan yang diakui negara."
+        }, {
+            id: 49,
+            question: "Setiap masyarakat dan kebudayaan suku-suku bangsa di dunia termasuk di Indonesia, memiliki penjelasan tentang alam dunia gaib yang dipercaya ditinggali oleh berbagai makhluk dan kekuatan yang tidak dapat dikuasai oleh manusia dengan cara biasa. Salah satunya adalah adanya dewa-dewa, baik yang baik maupun jahat. Keberadaan dewa ini dijelaskan sebagai...",
+            options: [
+                "A. Makhluk gaib yang memiliki nama, gambaran bentuk dengan ciri, sifat, dan kepribadian tertentu yang memiliki otoritas tertentu",
+                "B. Penduduk dari dunia alam gaib yang dianggap memiliki sosok beraneka ragam sesuai tempat di mana berada",
+                "C. Makhluk yang memiliki kekuatan yang esoterik/kebatinan",
+                "D. Kekuatan gaib yang dapat melindungi dan menolong manusia dalam menjalankan kehidupannya di dunia"
+            ],
+            correct: 0,
+            explanation: "Dewa adalah makhluk gaib dengan nama, gambaran, ciri, sifat, kepribadian, dan otoritas tertentu."
+        }, {
+            id: 50,
+            question: "Berikut ini adalah asumsi yang digunakan perspektif pluralis dalam melihat demokrasi, yaitu...",
+            options: [
+                "A. Tidak adanya konsensus nilai yang utuh dalam masyarakat",
+                "B. Negara tidak mengakomodir semua tuntutan yang saling bertentangan dari berbagai kelompok yang berbeda-beda",
+                "C. Adanya konsensus nilai yang utuh dalam masyarakat",
+                "D. Kekuasaan yang telah diberikan masyarakat melalui pemilihan umum dapat berubah dan ditarik kembali"
+            ],
+            correct: 0,
+            explanation: "Perspektif pluralis melihat tidak adanya konsensus nilai yang utuh dalam masyarakat."
+        }, {
+            id: 51,
+            question: "Pola dominasi pada hubungan antaretnik di Indonesia bukan dilihat dari dominasi kekuasaan, tapi pada dominasi budaya. Dominasi budaya adalah...",
+            options: [
+                "A. Terjadinya proses asimilasi hingga hasil budaya baru menjadi budaya yang digunakan dalam berbagai kegiatan masyarakat yang memiliki keberagaman etnis",
+                "B. Suatu kondisi di mana nilai dan norma etnis tertentu menjadi nilai dan norma yang berlaku di masyarakat yang memiliki keberagaman etnis",
+                "C. Suatu kondisi di mana budaya etnis tertentu menjadi budaya yang banyak digunakan dalam berbagai kegiatan masyarakat yang memiliki keberagaman etnis",
+                "D. Terjadinya penguasaan sumber-sumber budaya yang dilakukan karena hubungan antar kelompok etnis yang berbeda"
+            ],
+            correct: 1,
+            explanation: "Dominasi budaya adalah kondisi di mana nilai dan norma etnis tertentu menjadi nilai dan norma yang berlaku di masyarakat majemuk."
+        }, {
+            id: 52,
+            question: "Sejarah menunjukkan bahwa pada hubungan antar etnik di Indonesia berkembang dari...",
+            options: [
+                "A. Masuknya pedagang asing ke wilayah nusantara yang terjadi hubungan dagang dan lebih jauh dengan adanya hubungan perkawinan, hingga terbentuklah berbagai etnis di Indonesia",
+                "B. Hubungan perkawinan antara anggota satu kerajaan yang satu dengan anggota kerajaan yang lain di nusantara",
+                "C. Hubungan dagang, lalu hubungan kerjasama berkembang lebih jauh dengan adanya hubungan perkawinan hingga membentuk hubungan kekeluargaan yang diikuti dengan terjadinya proses asimilasi dan akulturasi budaya",
+                "D. Hubungan kerjasama antar kerajaan di nusantara dalam bidang pertanian dan maritim, lalu berkembang lebih jauh dengan adanya perkawinan, hingga akhirnya terbentuk kerjasama yang lebih luas seperti perdagangan budaya dan militer"
+            ],
+            correct: 2,
+            explanation: "Hubungan antar etnik berkembang dari hubungan dagang, kerjasama, perkawinan, hingga asimilasi dan akulturasi budaya."
+        }, {
+            id: 53,
+            question: "Pemerintah Indonesia melalui Badan Pusat Statistik (BPS) mengembangkan indeks ketimpangan gender (IKG). Pengukuran IKG dilakukan untuk membantu pemerintah dan pemangku kepentingan dalam mengevaluasi capaian pembangunan menurut gender dan memformulasikan kebijakan yang lebih tepat. Bila semakin rendah nilai IKG maka...",
+            options: [
+                "A. Semakin baik kesetaraan antara laki-laki dan perempuan",
+                "B. Semakin tinggi ketidaksetaraan antara laki-laki dan perempuan",
+                "C. Pembangunan akan lebih menguntungkan laki-laki",
+                "D. Pembangunan akan lebih menguntungkan perempuan"
+            ],
+            correct: 0,
+            explanation: "Semakin rendah nilai IKG, semakin baik kesetaraan antara laki-laki dan perempuan."
+        }, {
+            id: 54,
+            question: "Menurut Nasikun, terbentuknya pluralitas masyarakat di Indonesia dipengaruhi oleh...",
+            options: [
+                "A. Sejarah hubungan kerajaan-kerajaan di Indonesia dengan negara-negara lain",
+                "B. Perkawinan campur antara suku bangsa di Indonesia dan masuknya kebudayaan asing",
+                "C. Kondisi dan letak geografis Indonesia serta masuknya kebudayaan asing ke Indonesia",
+                "D. Kondisi dan letak geografis Indonesia yang menjadikan Indonesia sebagai jalur perdagangan dunia yang penting"
+            ],
+            correct: 2,
+            explanation: "Menurut Nasikun, pluralitas masyarakat Indonesia dipengaruhi oleh kondisi geografis dan masuknya kebudayaan asing."
+        }, {
+            id: 55,
+            question: "Marx dalam pandangan konflik tentang masyarakat melihat bahwa...",
+            options: [
+                "A. Masyarakat selalu berada dalam kondisi konflik yang terus-menerus",
+                "B. Masyarakat akan selalu berada kondisi keseimbangan yang bersifat dinamis",
+                "C. Masyarakat akan selalu mengalami penyimpangan, namun dalam skala kecil sehingga dalam jangka panjang akan teratasi dengan sendirinya",
+                "D. Setiap anggota dalam masyarakat terintegrasi pada konsensus bersama"
+            ],
+            correct: 0,
+            explanation: "Marx melihat masyarakat selalu berada dalam kondisi konflik yang terus-menerus."
+        }, {
+            id: 56,
+            question: "Dalam dimensi budaya, integrasi normatif dipahami sebagai...",
+            options: [
+                "A. Integrasi yang berdasarkan pada pertukaran fungsi",
+                "B. Integrasi yang berdasarkan pada kepentingan ekonomi yang sama",
+                "C. Integrasi yang berlandaskan pada adanya kesepakatan terhadap nilai-nilai dan norma-norma yang mendasar",
+                "D. Integrasi yang ditunjukkan untuk menyatukan berbagai kepentingan dengan kekuatan yang mengikat"
+            ],
+            correct: 2,
+            explanation: "Integrasi normatif dalam dimensi budaya berlandaskan pada kesepakatan terhadap nilai-nilai dan norma-norma mendasar."
+        }, {
+            id: 57,
+            question: "Konflik pluralisme di Indonesia saat ini tidak terlepas dari sejarah bangsa Indonesia saat masa kolonial Belanda. Pada saat itu yang dilakukan kolonial Belanda adalah...",
+            options: [
+                "A. Menyatukan masyarakat pribumi ke dalam suatu ikatan politik yang sama",
+                "B. Berusaha agar semakin terciptanya pola segregasi yang kuat dan mengakar pada masyarakat pribumi sehingga di antara mereka yang berbeda tidak memiliki ikatan dan kehendak yang sama",
+                "C. Memisahkan penduduk Tionghoa dari masyarakat pribumi agar tidak terjadi asimilasi budaya",
+                "D. Menyebarkan berbagai stereotipe di antara para kelompok etnis di Indonesia"
+            ],
+            correct: 1,
+            explanation: "Kolonial Belanda menciptakan pola segregasi yang kuat agar kelompok berbeda tidak memiliki ikatan dan kehendak yang sama."
+        }, {
+            id: 58,
+            question: "Peran etnisitas dalam masyarakat yang memiliki keberagaman kelompok etnis adalah sebagai...",
+            options: [
+                "A. Identitas kelompok dalam interaksi antaretnis",
+                "B. Aturan yang mengatur hubungan antaretnis",
+                "C. Dasar bagi hubungan antaretnis",
+                "D. Ciri yang diinteraksikan dalam masyarakat plural"
+            ],
+            correct: 0,
+            explanation: "Etnisitas berperan sebagai identitas kelompok dalam interaksi antaretnis."
+        }, {
+            id: 59,
+            question: "John M. Macionis menjelaskan pengertian etnisitas sebagai...",
+            options: [
+                "A. Suatu konstruksi sosial yang dibangun dari ciri budaya",
+                "B. Ciri-ciri yang dimiliki suatu kelompok masyarakat, terutama ciri-cirinya yang terkait dengan ciri-ciri sosiologis atau antropologisnya",
+                "C. Properti hubungan antar kelompok dimana perbedaan budaya antar kelompok dikomunikasikan secara sistematis dan berlangsung secara terus-menerus",
+                "D. Konsep yang diciptakan oleh masyarakat berdasarkan ciri khas sosial yang dimiliki sekelompok masyarakat yang membedakan dengan kelompok masyarakat yang lain"
+            ],
+            correct: 0,
+            explanation: "Macionis mendefinisikan etnisitas sebagai konstruksi sosial yang dibangun dari ciri budaya."
+        }, {
+            id: 60,
+            question: "Ketimpangan sosial terjadi karena...",
+            options: [
+                "A. Adanya perbedaan penghasilan, sumber daya, kelompok kekuasaan dan status di dalam dan di antara masyarakat",
+                "B. Tidak adanya persamaan hak dan kewajiban di antara anggota masyarakat",
+                "C. Adanya ketidakadilan sosial ekonomi di dalam masyarakat",
+                "D. Adanya penguasaan ekonomi di tangan segelintir orang"
+            ],
+            correct: 0,
+            explanation: "Ketimpangan sosial terjadi karena perbedaan penghasilan, sumber daya, kekuasaan, dan status di dalam dan antar masyarakat."
+        }, {
+            id: 61,
+            question: "Dalam membahas tentang integrasi sosial, pendekatan fungsional menekankan pada...",
+            options: [
+                "A. Keteraturan sosial yang didukung oleh norma dan moral masyarakat merupakan hasil dari keinginan kelompok yang berkuasa",
+                "B. Adanya kesepakatan para warga berupa nilai umum yang didapat melalui proses sosialisasi dan masyarakat dilihat sebagai suatu sistem dari sejumlah unsur yang saling terkait secara fungsional",
+                "C. Individu yang tergabung dalam satu kesatuan yang disebut masyarakat, dipersatukan oleh adanya kesadaran kolektif bersama",
+                "D. Keseragaman dalam cara berpikir dan dalam memandang segala sesuatu yang dibentuk oleh seluruh anggota masyarakat"
+            ],
+            correct: 1,
+            explanation: "Pendekatan fungsional menekankan kesepakatan warga berupa nilai umum melalui sosialisasi, dan masyarakat sebagai sistem unsur yang saling terkait fungsional."
+        }, {
+            id: 62,
+            question: "Dahulu, mayoritas orang berbelanja sehari-hari ke pasar rakyat dan pasar tradisional. Tapi sekarang ini telah banyak pasar dan swalayan modern di tengah-tengah permukiman warga hingga di desa, seperti Hypermarket, supermarket, pasar modern, mall, dan pusat perbelanjaan lainnya. Perubahan pada institusi ekonomi ini memberikan dampak positif bagi masyarakat, yaitu...",
+            options: [
+                "A. Lebih memandang kesetaraan",
+                "B. Meningkatkan nilai-nilai kebebasan",
+                "C. Meningkatkan orientasi masyarakat pada masa depan",
+                "D. Memberikan berbagai pilihan hidup yang lebih beragam"
+            ],
+            correct: 3,
+            explanation: "Kehadiran pasar modern memberikan dampak positif berupa pilihan hidup yang lebih beragam."
+        }, {
+            id: 63,
+            question: "Kompleksitas struktur sosial masyarakat Indonesia dapat dilihat dari tingginya diferensiasi sosial dan banyaknya pelapisan sosial dalam diferensiasi sosial tersebut. Pelapisan sosial dalam diferensiasi sosial masyarakat Indonesia dilihat dari...",
+            options: [
+                "A. Ukuran kekayaan ekonomi (termasuk penghasilan), kekuasaan, kehormatan, tingkat pendidikan, dan usia",
+                "B. Keberagaman pekerjaan, pendidikan, agama, etnis, dan gender",
+                "C. Ukuran kekayaan ekonomi (termasuk penghasilan), gender, dan usia",
+                "D. Ukuran kekayaan ekonomi (termasuk penghasilan), kekuasaan, gender, pendidikan, dan usia"
+            ],
+            correct: 0,
+            explanation: "Pelapisan sosial diukur dari kekayaan ekonomi, kekuasaan, kehormatan, tingkat pendidikan, dan usia."
+        }, {
+            id: 64,
+            question: "Di Indonesia, sejarah industrialisasi pada orde lama dan orde baru memperlihatkan bahwa industrialisasi Indonesia pada akhirnya juga menggeser aktivitas ekonomi masyarakat, yaitu...",
+            options: [
+                "A. Dari yang awalnya bertumpu pada sektor pertanian kemudian bersandar pada sektor industri",
+                "B. Dari yang awalnya bertumpu pada sektor pertanian kemudian bersandar pada sektor perdagangan",
+                "C. Dari yang awalnya bertumpu pada sektor industri kemudian bersandar pada sektor jasa",
+                "D. Dari yang awalnya bertumpu pada sektor pertanian kemudian bersandar pada sektor jasa"
+            ],
+            correct: 0,
+            explanation: "Industrialisasi menggeser aktivitas ekonomi dari sektor pertanian ke sektor industri."
+        }, {
+            id: 65,
+            question: "Islam yang pertama kali masuk ke Indonesia adalah sufisme, yaitu...",
+            options: [
+                "A. Agama Islam yang mengandung unsur budaya lokal",
+                "B. Agama yang mengutamakan kesucian diri",
+                "C. Agama Islam yang mengandung banyak unsur-unsur mistik",
+                "D. Agama Islam yang menggabungkan ajaran Islam dengan kebudayaan"
+            ],
+            correct: 2,
+            explanation: "Sufisme adalah agama Islam yang mengandung banyak unsur-unsur mistik."
+        }, {
+            id: 66,
+            question: "Dalam pendekatan struktur fungsional dari antropologi sosial, dikatakan bahwa struktur sosial memiliki fungsi sebagai...",
+            options: [
+                "A. Tatanan masyarakat",
+                "B. Pedoman bagi tingkah laku manusia",
+                "C. Bangunan sosial yang menempatkan masyarakat sesuai dengan peranan statusnya",
+                "D. Lapisan-lapisan sosial yang tersusun hingga membentuk suatu struktur"
+            ],
+            correct: 1,
+            explanation: "Struktur sosial berfungsi sebagai pedoman bagi tingkah laku manusia."
+        }, {
+            id: 67,
+            question: "Masih tingginya nilai budaya anak di Indonesia menyebabkan masih tingginya minat orang tua di Indonesia untuk memiliki anak. Akan tetapi, terjadi perubahan cara pikir orang tua generasi sekarang yang tidak lagi menekankan pada aspek kuantitas anak, tetapi lebih pada aspek kualitas anak yang mereka miliki. Kondisi ini berdampak pada...",
+            options: [
+                "A. Peningkatan angka kelahiran di Indonesia",
+                "B. Penurunan angka kelahiran di Indonesia",
+                "C. Peningkatan kesehatan orang tua di Indonesia",
+                "D. Penurunan beban ekonomi keluarga di Indonesia"
+            ],
+            correct: 1,
+            explanation: "Perubahan fokus dari kuantitas ke kualitas anak menyebabkan penurunan angka kelahiran."
+        }, {
+            id: 68,
+            question: "Dalam konteks negara kesatuan Republik Indonesia otonomi daerah merupakan...",
+            options: [
+                "A. Pemberian kewenangan secara luas kepada pemerintah daerah tanpa harus mempertanggungjawabkannya kepada pemerintah pusat",
+                "B. Pelaksanaan asas desentralisasi, di mana sebagian urusan pemerintahan diserahkan dari pemerintah pusat kepada pemerintah daerah",
+                "C. Pelimpahan kekuasaan dari pemerintah pusat ke pemerintah daerah dalam bidang sosial dan ekonomi",
+                "D. Hak pemerintah daerah untuk mengurus rumah tangganya sendiri tanpa campur tangan pemerintah pusat"
+            ],
+            correct: 1,
+            explanation: "Otonomi daerah adalah pelaksanaan asas desentralisasi dengan penyerahan urusan pemerintahan dari pusat ke daerah."
+        }, {
+            id: 69,
+            question: "Di Indonesia, konstruksi gender memengaruhi perbedaan terhadap...",
+            options: [
+                "A. Pelayanan kesehatan fertilitas yang disediakan",
+                "B. Tingkat kemampuan untuk melindungi diri dari penyakit",
+                "C. Akses pada peluang dan sumber daya pembangunan",
+                "D. Kesempatan melakukan hal-hal yang terkait dengan kodrat manusia, seperti melahirkan dan menyusui"
+            ],
+            correct: 2,
+            explanation: "Konstruksi gender memengaruhi akses pada peluang dan sumber daya pembangunan."
+        }, {
+            id: 70,
+            question: "Menurut Koentjaraningrat agama adalah...",
+            options: [
+                "A. Seperangkat aturan yang mengatur hubungan manusia dengan dunia gaib",
+                "B. Istilah yang digunakan oleh negara Republik Indonesia untuk menyebutkan religi yang diakui oleh negara Republik Indonesia",
+                "C. Tata kaidah yang berkait erat dengan kegiatan spiritual seseorang",
+                "D. Ajaran yang menghubungkan antara manusia dengan Tuhan"
+            ],
+            correct: 1,
+            explanation: "Koentjaraningrat mendefinisikan agama sebagai istilah negara untuk menyebut religi yang diakui."
+        }, {
+            id: 71,
+            question: "Dilihat dari kelompok keagamaannya upacara nujuh bulanan merupakan acara keagamaan keluarga luas karena...",
+            options: [
+                "A. Dihadiri oleh orang tua, dan suami dari perempuan yang sedang mengandung 7 bulan",
+                "B. Dihadiri oleh suami dari perempuan yang mengandung 7 bulan, para orang tua, saudara kandung dan ipar dari pihak suami dan istri, dan pihak keluarga lainnya dari pihak suami dan istri",
+                "C. Dihadiri oleh para keluarga, tetangga, sahabat dan kelompok pengajian",
+                "D. Dihadiri oleh anggota perkumpulan pengajian yang ada di wilayah tempat tinggal"
+            ],
+            correct: 1,
+            explanation: "Upacara nujuh bulanan dihadiri oleh keluarga luas dari pihak suami dan istri."
+        }, {
+            id: 72,
+            question: "Menurut analisis dari World Bank (2015), secara struktural ketimpangan sosial yang terjadi di Indonesia bersumber pada...",
+            options: [
+                "A. Ketimpangan kekuasaan dan wewenang yang terjadi pada masyarakat",
+                "B. Ketimpangan yang terjadi atas peluang, pasar kerja, kekayaan, dan dalam menghadapi guncangan/bencana",
+                "C. Ketimpangan kesempatan untuk mengakses pasar kerja yang ada di masyarakat",
+                "D. Ketimpangan atas kesempatan mengakses berbagai fasilitas sosial dan kesehatan"
+            ],
+            correct: 1,
+            explanation: "World Bank (2015) menyebut sumber ketimpangan struktural di Indonesia adalah ketimpangan peluang, pasar kerja, kekayaan, dan menghadapi bencana."
+        }, {
+            id: 73,
+            question: "Dalam demokrasi, legitimasi memiliki pengertian sebagai...",
+            options: [
+                "A. Kemampuan untuk memaksa pihak lain untuk mencapai tujuan yang diinginnya",
+                "B. Pengakuan dan penerimaan masyarakat terhadap pimpinan yang telah mereka pilih dalam pemilu sesuai dengan apa yang masyarakat inginkan",
+                "C. Kemampuan untuk menjalankan apa yang telah ditetapkan oleh masyarakat",
+                "D. Kewenangan yang diberikan kepada pemimpin yang dipilih secara sah oleh masyarakat berdasarkan konstitusi untuk menjalankan kekuasaannya mengelola negara"
+            ],
+            correct: 1,
+            explanation: "Legitimasi adalah pengakuan dan penerimaan masyarakat terhadap pemimpin yang dipilih sesuai keinginan masyarakat."
+        }, {
+            id: 74,
+            question: "Pengertian ideologi gender adalah...",
+            options: [
+                "A. Filsafat tentang memperlakukan laki-laki dan perempuan sesuai dengan perbedaan jenis kelaminnya",
+                "B. Gagasan, keyakinan, dan persepsi yang berlaku tentang peran, identitas, dan norma gender",
+                "C. Seperangkat nilai dan norma yang menjadi dasar cara berpikir dan bertindak sesuai dengan jenis kelaminnya",
+                "D. Pedoman hidup seseorang terhadap peran gender"
+            ],
+            correct: 1,
+            explanation: "Ideologi gender adalah gagasan, keyakinan, dan persepsi tentang peran, identitas, dan norma gender."
+        }, {
+            id: 75,
+            question: "Dalam tata kelola pemerintahan, prinsip governance melekat pada...",
+            options: [
+                "A. Presiden dan para menterinya",
+                "B. Institusi pemerintahan yang dipegang oleh lembaga negara dipimpin oleh presiden",
+                "C. Presiden sebagai pimpinan pemerintahan",
+                "D. Institusi pemerintah dan lembaga masyarakat"
+            ],
+            correct: 3,
+            explanation: "Prinsip governance melekat pada institusi pemerintah dan lembaga masyarakat (multi-aktor)."
+        }, {
+            id: 76,
+            question: "Dalam pengertian perubahan sosial budaya dijelaskan bahwa perubahan pada elemen-elemen sistem sosial di dalam masyarakat akan memengaruhi terjadinya...",
+            options: [
+                "A. Konflik sosial yang terjadi pada masyarakat tersebut",
+                "B. Perubahan pada elemen-elemen sistem budaya masyarakat yang bersangkutan",
+                "C. Perubahan pada struktur sosial masyarakat tersebut",
+                "D. Dinamika politik pada sistem masyarakat yang bersangkutan"
+            ],
+            correct: 1,
+            explanation: "Perubahan pada elemen sistem sosial akan memengaruhi perubahan pada elemen sistem budaya."
+        }, {
+            id: 77,
+            question: "Pengertian konsep ketidakadilan gender mengacu pada...",
+            options: [
+                "A. Tidak seimbangnya hak dan kewajiban gender antara laki-laki dan perempuan",
+                "B. Perlakuan tidak adil terhadap perempuan dengan berbagai bentuk, seperti diskriminasi, kekerasan, dan pelecehan",
+                "C. Distribusi kekuasaan, sumber daya, dan peluang yang tidak merata antara laki-laki dan perempuan di berbagai bidang kehidupan",
+                "D. Peluang untuk mendapatkan kekuasaan dan sumber daya laki-laki yang lebih besar dibandingkan perempuan"
+            ],
+            correct: 1,
+            explanation: "Ketidakadilan gender adalah perlakuan tidak adil terhadap perempuan dalam bentuk diskriminasi, kekerasan, dan pelecehan."
+        }, {
+            id: 78,
+            question: "Integrasi fungsional dari dimensi ekonomi adalah...",
+            options: [
+                "A. Keterikatan hubungan antarindividu dan/kelompok yang didasarkan ikatan fungsional dalam usaha pemenuhan kebutuhan dan tujuan ekonomi",
+                "B. Keterikatan hubungan antarindividu dan/kelompok dalam kegiatan produksi, konsumsi, dan produksi barang/jasa",
+                "C. Hubungan antarindividu dan/kelompok pelaku ekonomi berdasarkan undang-undang yang mengikat",
+                "D. Keterikatan karena adanya dominasi sumber daya ekonomi dalam hubungan antarindividu dan kelompok"
+            ],
+            correct: 0,
+            explanation: "Integrasi fungsional ekonomi adalah keterikatan antar individu/kelompok berdasarkan ikatan fungsional untuk pemenuhan kebutuhan dan tujuan ekonomi."
+        }, {
+            id: 79,
+            question: "Berikut ini adalah asumsi dasar pendekatan struktural fungsional dalam melihat masyarakat, yaitu...",
+            options: [
+                "A. Setiap unsur dalam masyarakat akan memberikan sumbangan pada disintegrasi dan perubahan sosial",
+                "B. Di dalam masyarakat terdapat berbagai pola tindakan dan reaksi yang saling berkaitan akan membentuk kelompok",
+                "C. Setiap unsur dalam masyarakat memiliki fungsi, yang masing-masing memberikan sumbangan pada terpeliharanya masyarakat sebagai suatu sistem",
+                "D. Setiap masyarakat tunduk pada perubahan, dan perubahan terjadi di mana-mana"
+            ],
+            correct: 2,
+            explanation: "Struktural fungsional melihat setiap unsur masyarakat memiliki fungsi yang memberi sumbangan pada terpeliharanya sistem."
+        }, {
+            id: 80,
+            question: "Berikut ini adalah pengertian tentang pluralisme, yaitu...",
+            options: [
+                "A. Filosofi atau pandangan dunia untuk menyikapi fakta-fakta pluralitas atau kemajemukan secara terbuka, open-minded dan toleran",
+                "B. Pola hubungan yang di dalamnya terdapat pengakuan persamaan hak politik dan hak perdata semua masyarakat",
+                "C. Keberagaman masyarakat secara vertikal maupun horizontal",
+                "D. Kondisi kemajemukan dan keberagaman yang terintegrasi dalam satu kesatuan masyarakat"
+            ],
+            correct: 0,
+            explanation: "Pluralisme adalah filosofi atau pandangan dunia untuk menyikapi pluralitas secara terbuka dan toleran."
+        }, {
+            id: 81,
+            question: "Pemikiran yang mendasari integrasi koersif adalah tidak semua orang memiliki harapan yang sama dan tidak semua anggota kelompok sosial sepakat dengan norma yang berlaku. Agar integrasi di antara individu atau kelompok terjadi maka dibutuhkan...",
+            options: [
+                "A. Alat yang memiliki kekuatan untuk mengikat individu dan/kelompok yang satu dengan yang lain",
+                "B. Ikatan emosional dan kepentingan yang sama",
+                "C. Nilai-nilai dasar yang disepakati bersama",
+                "D. Perasaan saling membutuhkan satu sama lain"
+            ],
+            correct: 0,
+            explanation: "Integrasi koersif membutuhkan alat yang memiliki kekuatan untuk mengikat individu/kelompok."
+        }, {
+            id: 82,
+            question: "Gotong royong merupakan bagian dari sistem budaya yang dimiliki oleh bangsa Indonesia. Sistem budaya dipahami sebagai...",
+            options: [
+                "A. Gagasan yang terkait dalam suatu sistem yang dimiliki suatu masyarakat melalui suatu proses sosialisasi",
+                "B. Sistem gagasan yang berkaitan dengan cara masyarakat menjalankan tradisi budayanya yang diwariskan melalui proses enkulturasi",
+                "C. Hubungan saling keterkaitan antara unsur-unsur sosial dan budaya yang ada di dalam masyarakat yang diwariskan secara turun temurun melalui proses sosialisasi",
+                "D. Gagasan yang terkait dalam satu sistem yang meliputi pandangan hidup, keyakinan, nilai, norma dan adat istiadat yang menjadi milik masyarakat melalui suatu proses enkulturasi"
+            ],
+            correct: 3,
+            explanation: "Sistem budaya adalah gagasan yang meliputi pandangan hidup, keyakinan, nilai, norma, dan adat istiadat yang dimiliki masyarakat melalui enkulturasi."
+        }, {
+            id: 83,
+            question: "Negara dibentuk berdasarkan...",
+            options: [
+                "A. Satuan politis yang mengandung tiga unsur dasar: pemerintah yang berdaulat, rakyat, serta wilayah",
+                "B. Satuan sosial budaya yang mengandung tiga unsur dasar yaitu pemerintahan, dasar negara, dan undang-undang",
+                "C. Satuan politik dan sosial budaya yang mengandung unsur wilayah pemerintahan dan kebudayaan",
+                "D. Satuan geografis yang mengandung unsur dasar wilayah perairan dan wilayah daratan yang dipimpin oleh pemimpin negara"
+            ],
+            correct: 0,
+            explanation: "Negara dibentuk dari satuan politis dengan tiga unsur: pemerintah berdaulat, rakyat, dan wilayah."
+        }, {
+            id: 84,
+            question: "Masyarakat Indonesia hidup dengan nilai dan norma ketimuran yang dipegang teguh dalam kehidupan bersama. Nilai didefinisikan sebagai...",
+            options: [
+                "A. Tata kelakuan yang diharapkan masyarakat",
+                "B. Suatu aturan berperilaku yang diharapkan oleh kelompok",
+                "C. Standar kultural yang menunjukkan tujuan yang diinginkan oleh suatu masyarakat",
+                "D. Ketentuan atau petunjuk untuk mengatur perilaku anggota masyarakat agar tidak berperilaku yang melanggar harapan masyarakat"
+            ],
+            correct: 2,
+            explanation: "Nilai adalah standar kultural yang menunjukkan tujuan yang diinginkan oleh suatu masyarakat."
+        }, {
+            id: 85,
+            question: "Menurut Liliweri (2014), sistem kepercayaan merupakan...",
+            options: [
+                "A. Inti dari pemikiran tentang bagaimana kita membentuk suatu konsep, dan pemahaman tentang dunia di sekitar kita",
+                "B. Sesuatu yang bersifat ketuhanan, supranatural, dan gaib",
+                "C. Nilai-nilai yang memandu pikiran, kata-kata, dan tindakan individu atau kelompok orang di dalam suatu masyarakat",
+                "D. Keyakinan yang saling mendukung sebagaimana yang dipegang oleh seseorang individu dan memiliki unsur subjektif dari budaya"
+            ],
+            correct: 3,
+            explanation: "Menurut Liliweri, sistem kepercayaan adalah keyakinan yang saling mendukung yang dipegang individu dan memiliki unsur subjektif budaya."
+        }, {
+            id: 86,
+            question: "Salah satu contoh sistem sosial adalah keluarga. Keluarga termasuk sistem sosial karena...",
+            options: [
+                "A. Terdapat orang-orang yang menjadi anggota dan nilai serta norma di dalamnya",
+                "B. Terdapat pembagian tugas yang tidak imbang sehingga membentuk struktur sosial",
+                "C. Terdapat pembagian kekuasaan di antara para anggotanya hingga dapat meminimalkan terjadinya konflik antar para anggotanya",
+                "D. Terdapat saling ketergantungan antara anggota dan proses yang mengatur hubungan di dalam keluarga yang dibatasi oleh nilai dan norma agar kehidupan bersama dapat berjalan dengan baik"
+            ],
+            correct: 3,
+            explanation: "Keluarga sebagai sistem sosial karena ada saling ketergantungan dan proses yang diatur nilai dan norma."
+        }, {
+            id: 87,
+            question: "Dampak globalisasi di Indonesia memberikan pengaruh pada melebarnya integrasi fungsional di Indonesia. Hal ini terlihat dari...",
+            options: [
+                "A. Rendahnya minat baca generasi muda",
+                "B. Tingginya kasus pemutusan hubungan kerja",
+                "C. Penurunan usaha sektor industri",
+                "D. Semakin banyaknya usaha mikro, kecil, dan menengah di Indonesia"
+            ],
+            correct: 3,
+            explanation: "Globalisasi memperluas integrasi fungsional terlihat dari semakin banyaknya UMKM di Indonesia."
+        }, {
+            id: 88,
+            question: "Pada saat seseorang berpikir tentang bagaimana cara membuat tempat tinggal yang menyenangkan dengan bahan baku yang tersedia di daerahnya maka pada saat itu ia sedang...",
+            options: [
+                "A. Mengembangkan komponen sistem budaya berupa komponen kognitif",
+                "B. Mengembangkan komponen sistem budaya berupa komponen normatif",
+                "C. Memanfaatkan komponen sistem budaya berupa komponen simbolik",
+                "D. Menggunakan komponen sistem budaya berupa komponen afektif"
+            ],
+            correct: 0,
+            explanation: "Berpikir tentang cara membuat tempat tinggal adalah pengembangan komponen kognitif sistem budaya."
+        }, {
+            id: 89,
+            question: "Ruang lingkup sistem sosial adalah...",
+            options: [
+                "A. Keseluruhan elemen, seperti tindakan sosial, struktur sosial, institusi, dan pengendalian sosial yang ada di dalam sistem sosial tersebut",
+                "B. Keseluruhan elemen individu yang saling berinteraksi di dalam sistem sosial tersebut",
+                "C. Keseluruhan proses yang menggerakkan tiap-tiap individu yang ada di dalam sistem sosial tersebut",
+                "D. Elemen fisik dan lingkungan yang ada dan mempengaruhi jalannya suatu sistem sosial"
+            ],
+            correct: 0,
+            explanation: "Ruang lingkup sistem sosial mencakup seluruh elemen seperti tindakan sosial, struktur sosial, institusi, dan pengendalian sosial."
+        }, {
+            id: 90,
+            question: "Pada masa orde baru pemerintah mencoba menanamkan integrasi normatif dengan cara...",
+            options: [
+                "A. Mencanangkan jargon nasakom yang bertujuan untuk menyatukan berbagai kekuatan politik dan ideologi",
+                "B. Melakukan penanaman nilai-nilai Pancasila sebagai asas tunggal dalam kehidupan berbangsa dan bernegara",
+                "C. Menetapkan UUD 1945 sebagai dasar hukum dan dasar utama bagi seluruh peraturan perundang-undangan di Indonesia",
+                "D. Membentuk budaya nasional yang menyatukan berbagai budaya daerah di Indonesia"
+            ],
+            correct: 1,
+            explanation: "Pada masa Orde Baru, integrasi normatif ditanamkan melalui penanaman nilai-nilai Pancasila sebagai asas tunggal."
+        }];
+
+        // ============================================================
+        //  2.  KONFIGURASI & STATE
+        // ============================================================
+        const TOTAL = MASTER_QUESTIONS.length;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let answers = {};
+        let results = {};
+        let mode = 'all';
+        let selectedCount = 10;
+        let rangeStart = 1;
+        let rangeEnd = TOTAL;
+        let pickedSet = new Set();
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+        let examMode = false;
+
+        // ============================================================
+        //  3.  DOM REFS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const setupPanel = $('setupPanel');
+        const questionPanel = $('questionPanel');
+        const resultPanel = $('resultPanel');
+        const reviewPanel = $('reviewPanel');
+        const totalSoalDisplay = $('totalSoalDisplay');
+        const progressText = $('progressText');
+        const correctCount = $('correctCount');
+        const wrongCount = $('wrongCount');
+        const scorePercent = $('scorePercent');
+        const progressFill = $('progressFill');
+        const qNumDisplay = $('qNumDisplay');
+        const qIndexDisplay = $('qIndexDisplay');
+        const questionText = $('questionText');
+        const optionsContainer = $('optionsContainer');
+        const feedback = $('feedback');
+        const feedbackAnswer = $('feedbackAnswer');
+        const feedbackExplanation = $('feedbackExplanation');
+        const nextQuestionBtn = $('nextQuestionBtn');
+        const prevBtn = $('prevBtn');
+        const nextBtn = $('nextBtn');
+        const questionNav = $('questionNav');
+        const startBtn = $('startBtn');
+        const resetBtn = $('resetBtn');
+        const themeToggle = $('themeToggle');
+        const modeOptions = $('modeOptions');
+        const reviewList = $('reviewList');
+        const closeReviewBtn = $('closeReviewBtn');
+        const reviewToggleBtn = $('reviewToggleBtn');
+        const finalScore = $('finalScore');
+        const finalCorrect = $('finalCorrect');
+        const finalWrong = $('finalWrong');
+        const retryWrongBtn = $('retryWrongBtn');
+        const resultResetBtn = $('resultResetBtn');
+        const resultReviewBtn = $('resultReviewBtn');
+        const restartFromQuestionBtn = $('restartFromQuestionBtn');
+
+        // ============================================================
+        //  4.  UTILITY
+        // ============================================================
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getLetter(i) { return String.fromCharCode(65 + i); }
+
+        // ============================================================
+        //  5.  DARK MODE
+        // ============================================================
+        function applyTheme() {
+            document.documentElement.classList.toggle('dark', darkMode);
+            themeToggle.textContent = darkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', darkMode);
+        }
+        themeToggle.addEventListener('click', () => { darkMode = !darkMode;
+            applyTheme(); });
+        applyTheme();
+
+        // ============================================================
+        //  6.  SETUP UI
+        // ============================================================
+        function renderSetupOptions() {
+            const html = [];
+            if (mode === 'all') {
+                html.push(`<p style="color:var(--text-secondary);">✅ Akan menampilkan seluruh <strong>${TOTAL}</strong> soal.</p>`);
+            }
+            if (mode === 'count') {
+                html.push(`
+                    <label>Jumlah soal:
+                        <select id="countSelect">
+                            ${[5,10,15,20,30,50,75,90].map(n => `<option value="${n}" ${n===selectedCount?'selected':''}>${n}</option>`).join('')}
+                        </select>
+                    </label>
+                `);
+            }
+            if (mode === 'range') {
+                html.push(`
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <label>Dari:
+                            <input type="number" id="rangeStart" value="${rangeStart}" min="1" max="${TOTAL}" style="width:70px;">
+                        </label>
+                        <label>Sampai:
+                            <input type="number" id="rangeEnd" value="${rangeEnd}" min="1" max="${TOTAL}" style="width:70px;">
+                        </label>
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">(1-${TOTAL})</span>
+                    </div>
+                `);
+            }
+            if (mode === 'pick') {
+                html.push(`
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow-y:auto;padding:8px;border:1px solid var(--border);border-radius:8px;">
+                        ${Array.from({length:TOTAL}, (_,i) => {
+                            const num = i+1;
+                            const checked = pickedSet.has(num) ? 'checked' : '';
+                            return `<label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;cursor:pointer;padding:2px 6px;border-radius:4px;background:var(--gray-light);">
+                                <input type="checkbox" value="${num}" ${checked} class="pick-checkbox">
+                                ${num}
+                            </label>`;
+                        }).join('')}
+                    </div>
+                    <div style="margin-top:6px;">
+                        <button class="btn btn-sm btn-outline" id="selectAllPick">Pilih Semua</button>
+                        <button class="btn btn-sm btn-outline" id="deselectAllPick">Hapus Semua</button>
+                    </div>
+                `);
+            }
+            if (mode === 'random') {
+                html.push(`
+                    <label>Jumlah soal acak:
+                        <input type="number" id="randomCount" value="${selectedCount}" min="1" max="${TOTAL}" style="width:80px;">
+                    </label>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">(maks ${TOTAL})</span>
+                `);
+            }
+            modeOptions.innerHTML = html.join('');
+
+            if (mode === 'count') {
+                const sel = document.getElementById('countSelect');
+                if (sel) sel.addEventListener('change', e => { selectedCount = parseInt(e.target.value) || 10; });
+            }
+            if (mode === 'range') {
+                const s = document.getElementById('rangeStart');
+                const e = document.getElementById('rangeEnd');
+                if (s) s.addEventListener('change', () => { rangeStart = Math.min(parseInt(s.value) || 1, TOTAL); });
+                if (e) e.addEventListener('change', () => { rangeEnd = Math.min(parseInt(e.value) || TOTAL, TOTAL); });
+            }
+            if (mode === 'pick') {
+                document.querySelectorAll('.pick-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const num = parseInt(cb.value);
+                        if (cb.checked) pickedSet.add(num);
+                        else pickedSet.delete(num);
+                    });
+                });
+                const selAll = document.getElementById('selectAllPick');
+                const deselAll = document.getElementById('deselectAllPick');
+                if (selAll) selAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = true;
+                        pickedSet.add(parseInt(cb.value)); });
+                });
+                if (deselAll) deselAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = false;
+                        pickedSet.delete(parseInt(cb.value)); });
+                });
+            }
+            if (mode === 'random') {
+                const rc = document.getElementById('randomCount');
+                if (rc) rc.addEventListener('change', () => { selectedCount = Math.min(parseInt(rc.value) || 5, TOTAL); });
+            }
+        }
+
+        document.querySelectorAll('#modeTabs .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#modeTabs .btn').forEach(b => b.classList.remove('active-mode'));
+                btn.classList.add('active-mode');
+                mode = btn.dataset.mode;
+                if (mode !== 'pick') pickedSet.clear();
+                renderSetupOptions();
+            });
+        });
+
+        // ============================================================
+        //  7.  BUILD SOAL (acak opsi + distribusi merata)
+        // ============================================================
+        function buildQuestions(source) {
+            const result = [];
+            const targetPositions = [];
+            for (let i = 0; i < source.length; i++) {
+                targetPositions.push(i % 4);
+            }
+            shuffle(targetPositions);
+
+            for (let i = 0; i < source.length; i++) {
+                const q = source[i];
+                const opts = q.options.slice();
+                const correctText = opts[q.correct];
+                const shuffled = shuffle(opts);
+                const newCorrect = shuffled.indexOf(correctText);
+
+                const targetPos = targetPositions[i % targetPositions.length];
+                const wrongOpts = opts.filter(o => o !== correctText);
+                shuffle(wrongOpts);
+                const newOpts = [];
+                for (let p = 0; p < 4; p++) {
+                    if (p === targetPos) newOpts[p] = correctText;
+                    else newOpts[p] = wrongOpts.pop();
+                }
+                result.push({
+                    id: q.id,
+                    question: q.question,
+                    options: newOpts,
+                    correct: targetPos,
+                    explanation: q.explanation || 'Penjelasan tidak tersedia.'
+                });
+            }
+            return result;
+        }
+
+        // ============================================================
+        //  8.  MULAI LATIHAN
+        // ============================================================
+        function startPractice() {
+            let pool = [];
+            if (mode === 'all') {
+                pool = MASTER_QUESTIONS.slice();
+            } else if (mode === 'count') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else if (mode === 'range') {
+                const start = Math.max(1, Math.min(rangeStart, TOTAL));
+                const end = Math.min(Math.max(rangeEnd, start), TOTAL);
+                pool = MASTER_QUESTIONS.slice(start - 1, end);
+            } else if (mode === 'pick') {
+                const ids = Array.from(pickedSet).filter(n => n >= 1 && n <= TOTAL);
+                if (ids.length === 0) { alert('Silakan pilih setidaknya 1 soal.'); return; }
+                pool = ids.map(id => MASTER_QUESTIONS[id - 1]).filter(Boolean);
+            } else if (mode === 'random') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else {
+                pool = MASTER_QUESTIONS.slice();
+            }
+            if (pool.length === 0) { alert('Tidak ada soal yang dipilih.'); return; }
+
+            currentQuestions = buildQuestions(pool);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+
+            setupPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+
+            renderQuestion();
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  9.  RENDER SOAL
+        // ============================================================
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            qNumDisplay.textContent = `Soal ${currentIndex + 1}`;
+            qIndexDisplay.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            const selected = answers[currentIndex];
+            const isAnswered = selected !== undefined;
+            const isCorrect = results[currentIndex];
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (isAnswered) div.classList.add('disabled');
+                if (isAnswered && idx === q.correct) div.classList.add('correct');
+                if (isAnswered && selected === idx && !isCorrect) div.classList.add('wrong');
+                if (isAnswered && selected === idx) div.classList.add('selected');
+
+                const letter = document.createElement('span');
+                letter.className = 'letter';
+                letter.textContent = getLetter(idx);
+
+                const text = document.createElement('span');
+                text.className = 'text';
+                text.textContent = opt;
+
+                div.appendChild(letter);
+                div.appendChild(text);
+
+                if (!isAnswered) {
+                    div.addEventListener('click', () => handleAnswer(idx));
+                }
+                optionsContainer.appendChild(div);
+            });
+
+            feedback.classList.remove('show', 'correct', 'wrong');
+            if (isAnswered) {
+                const isCorrectVal = results[currentIndex];
+                feedback.classList.add('show', isCorrectVal ? 'correct' : 'wrong');
+                const correctLetter = getLetter(q.correct);
+                const correctText = q.options[q.correct];
+                feedbackAnswer.textContent = isCorrectVal ?
+                    `✅ Benar! Jawaban: ${correctLetter}. ${correctText}` :
+                    `❌ Salah. Jawaban yang benar: ${correctLetter}. ${correctText}`;
+                feedbackExplanation.textContent = q.explanation || '';
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = true;
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+
+            questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  10. HANDLE ANSWER
+        // ============================================================
+        function handleAnswer(idx) {
+            if (answers[currentIndex] !== undefined) return;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = idx === q.correct;
+            answers[currentIndex] = idx;
+            results[currentIndex] = isCorrect;
+
+            saveProgress();
+            renderQuestion();
+
+            const optDivs = optionsContainer.querySelectorAll('.option');
+            optDivs.forEach((div, i) => {
+                if (i === q.correct) div.classList.add('correct');
+                if (i === idx && !isCorrect) div.classList.add('wrong');
+                if (i === idx) div.classList.add('selected');
+            });
+
+            if (examMode) {
+                feedback.classList.remove('show');
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered) showResult();
+                renderNav();
+                updateStats();
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = false;
+                updateStats();
+            }
+        }
+
+        // ============================================================
+        //  11. NAVIGASI
+        // ============================================================
+        function goToQuestion(index) {
+            if (index < 0 || index >= currentQuestions.length) return;
+            currentIndex = index;
+            renderQuestion();
+        }
+
+        prevBtn.addEventListener('click', () => goToQuestion(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToQuestion(currentIndex + 1));
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentIndex < currentQuestions.length - 1) {
+                goToQuestion(currentIndex + 1);
+            } else {
+                if (examMode) {
+                    showResult();
+                } else {
+                    const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                    if (allAnswered) showResult();
+                    else alert('Masih ada soal yang belum dijawab!');
+                }
+            }
+        });
+
+        // ============================================================
+        //  12. NAVIGASI GRID
+        // ============================================================
+        function renderNav() {
+            questionNav.innerHTML = '';
+            currentQuestions.forEach((q, i) => {
+                const span = document.createElement('span');
+                span.className = 'qn';
+                span.textContent = i + 1;
+                if (i === currentIndex) span.classList.add('current');
+                else if (answers[i] !== undefined) {
+                    span.classList.add(results[i] ? 'answered-correct' : 'answered-wrong');
+                }
+                span.addEventListener('click', () => goToQuestion(i));
+                questionNav.appendChild(span);
+            });
+        }
+
+        // ============================================================
+        //  13. STATS
+        // ============================================================
+        function updateStats() {
+            const total = currentQuestions.length;
+            const answered = Object.keys(answers).length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = Object.values(results).filter(v => v === false).length;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            progressText.textContent = `${answered}/${total}`;
+            correctCount.textContent = correct;
+            wrongCount.textContent = wrong;
+            scorePercent.textContent = pct + '%';
+            progressFill.style.width = total > 0 ? `${(answered/total)*100}%` : '0%';
+        }
+
+        // ============================================================
+        //  14. HASIL
+        // ============================================================
+        function showResult() {
+            const total = currentQuestions.length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = total - correct;
+            const pct total - correct;
+            const pct = total > 0 ? Math.round = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            finalScore.textContent =((correct / total) * 100) : 0;
+
+            finalScore.textContent = p pct + '%';
+            finalCorrect.textct + '%';
+            finalCorrect.textContent = correct;
+            finalWrong.textContent = correct;
+            finalWrong.textContent = wrong;
+
+            questionPanel.classListContent = wrong;
+
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            resultPanel.classList.remove('hidden.remove('hidden');
+            reviewPanel.classList');
+            reviewPanel.classList.add('hidden.add('hidden');
+            saveProgress');
+            saveProgress();
+        }
+
+        //();
+        }
+
+        // ============================================================
+ ============================================================
+        //          //  15. REVIEW
+        // =15. REVIEW
+        // ============================================================================================
+        function renderReview(filter===========================
+        function renderReview(filter = 'all = 'all') {
+            review') {
+            reviewList.innerHTML =List.innerHTML = '';
+            let items = '';
+            let items = currentQuestions.map currentQuestions.map((q, i)((q, i) => ({ q => ({ q, i, answered: answers[i, i, answered: answers[i] !==] !== undefined, correct: undefined, correct: results[i] } results[i] }));
+
+            if ());
+
+            if (filter === 'correct')filter === 'correct') items = items.filter items = items.filter(it => it.(it => it.answered && it.canswered && it.correct);
+            elseorrect);
+            else if (filter === if (filter === 'wrong') items = items.filter(it 'wrong') items = items.filter(it => it.answered && ! => it.answered && !it.cit.correct);
+            else if (filter === 'orrect);
+            else if (filter ===unanswered') items = items.filter(it => !it 'unanswered') items = items.filter(it => !it.answered);
+
+            if (.answered);
+
+            if (items.lengthitems.length === 0) {
+                reviewList === 0) {
+                reviewList.innerHTML = '<p style="color:.innerHTML = '<p style="color:var(--text-secondary);padding:12var(--text-secondary);padding:12px;">Tidak ada soal dalam kategoripx;">Tidak ada soal dalam kategori ini.</p ini.</p>';
+                return;
+           >';
+                return;
+            }
+
+            items.forEach }
+
+            items.forEach(({ q(({ q, i, answered, i, answered, correct }) => {
+                const div, correct }) => {
+                const div = document.createElement('div');
+                div = document.createElement('div');
+                div.className = '.className = 'review-item';
+                const num =review-item';
+                const num = document document.createElement('span');
+                num.createElement('span');
+                num.className = 'r-n.className = 'r-num';
+                numum';
+                num.textContent = i.textContent = i + 1 + 1;
+                const qText;
+                const qText = document.createElement(' = document.createElement('span');
+                qspan');
+                qText.className =Text.className = 'r-q';
+                'r-q';
+                qText.text qText.textContent = q.question;
+                constContent = q.question;
+                const ans = document.createElement('span');
+                ans = document.createElement('span');
+                ans.className = `r-answer ans.className = `r-answer ${answered ? (correct ? 'correct ${answered ? (correct ? 'correct' :' : 'wrong') : ''}`;
+                if 'wrong') : ''}`;
+                if ( (answered) {
+                    const letter = getanswered) {
+                    const letter = getLetter(q.correct);
+                    ans.textLetter(q.correct);
+                    ans.textContent = `✓ ${letter}.Content = `✓ ${letter}. ${q.options[q.correct]}` ${q.options[q.correct]}`;
+                } else;
+                } else {
+                    ans.textContent = {
+                    ans.textContent = ' '⏳ Belum⏳ Belum dijawab dijawab';
+                }
+                div.appendChild(num);
+               ';
+                }
+                div.appendChild(num);
+                div.appendChild(qText div.appendChild(qText);
+                div.appendChild(ans);
+                review);
+                div.appendChild(ans);
+                reviewList.appendChild(divList.appendChild(div);
+            });
+        }
+
+        reviewToggle);
+            });
+        }
+
+        reviewToggleBtn.addEventListener('click', () =>Btn.addEventListener('click', () => {
+ {
+            if (reviewPanel.classList.contains('            if (reviewPanel.classList.contains('hiddenhidden')) {
+                reviewPanel.classList.remove')) {
+                reviewPanel.classList.remove('hidden');
+               ('hidden');
+                renderReview('all');
+            } else renderReview('all');
+            } else {
+                reviewPanel {
+                reviewPanel.classList.classList.add('hidden');
+            }
+        });
+
+        closeReview.add('hidden');
+            }
+        });
+
+        closeReviewBtn.addEventListener('click', () => {Btn.addEventListener('click', () => { reviewPanel reviewPanel.classList.add('hidden'); });
+
+.classList.add('hidden'); });
+
+        document.querySelector        document.querySelectorAllAll('.review-filter .('.review-filter .btn').forEach(btn => {
+            btn.addEventListener('clickbtn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll', () => {
+                document.querySelectorAll('.review-filter .btn').forEach(b('.review-filter .btn').forEach(b => b.classList.remove => b.classList.remove(
+                'active-review-filter'));
+                btn.classList(
+                'active-review-filter'));
+               .add('active-review-filter');
+                render btn.classList.add('active-review-filter');
+                renderReview(btn.dataset.filter);
+            });
+Review(btn.dataset.filter);
+                   });
+
+        // ============================================================
+        // });
+        });
+
+        // =========================================================  16. RESET & RETRY===
+        //  16. RESET & RETRY
+        // =
+        // ======================================================================================================================
+        function resetAll=
+        function resetAll() {
+            answers = {};
+            results() {
+            answers = {};
+            results = {};
+            = {};
+            currentQuestions = [];
+            currentQuestions = [];
+            currentIndex =  currentIndex = 0;
+            setup0;
+            setupPanel.classList.remove('Panel.classList.remove('hidden');
+            questionhidden');
+            questionPanel.classList.add('Panel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+hidden');
+            localStorage.removeItem('quiz            localStorage.removeItem('quizProgress');
+Progress');
+            updateStats();
+        }
+
+        resetBtn.addEventListener            updateStats();
+        }
+
+        resetBtn('click', resetAll);
+        result.addEventListener('click', resetAll);
+       ResetBtn.addEventListener('click', resetAll resultResetBtn.addEventListener('click', resetAll);
+        restartFromQuestionBtn.addEventListener);
+        restartFromQuestionBtn('click',.addEventListener('click', () => {
+            () => {
+            if (confirm(' if (confirm('Yakin ingin mengYakin ingin mengulang latihanulang latihan dari awal? Progress dari awal? Progress akan direset.' akan direset.')) {
+                resetAll();
+           )) {
+                resetAll();
+            }
+        });
+
+        retryWrongBtn.addEventListener }
+        });
+
+        retryWrongBtn.addEventListener('click', ()('click', () => {
+            const => {
+            const wrongIndices = wrongIndices = Object.keys(results). Object.keys(results).filter(k => resultsfilter(k => results[k] === false[k] === false).map(Number).map(Number);
+            if ();
+            if (wrongIndices.length === 0)wrongIndices.length === 0) { alert('Tidak ada soal yang { alert('Tidak ada soal yang salah! salah! 🎉'); return; 🎉'); return; }
+            const }
+            const wrongQuestions = wrong wrongQuestions = wrongIndices.map(iIndices.map(i => currentQuestions[i]);
+            => currentQuestions[i]);
+            currentQuestions currentQuestions = buildQuestions(wrongQuestions);
+ = buildQuestions(wrongQuestions);
+                       shuffle(currentQuestions);
+ shuffle(currentQuestions            answers = {};
+            results = {};
+            currentIndex =);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+            resultPanel.classList.add(' 0;
+            resultPanel.classList.addhidden');
+            questionPanel.classList.remove('hidden');
+           ('hidden');
+            questionPanel.classList.remove('hidden');
+            renderQuestion();
+            renderNav();
+            renderQuestion();
+            renderNav();
+            updateStats();
+        });
+
+        resultReview updateStats();
+        });
+
+        resultReviewBtn.addEventListener('click', () =>Btn.addEventListener('click', () => {
+            resultPanel.classList.add('hidden {
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.remove('hidden');
+');
+            reviewPanel.classList.remove('hidden');
+            renderReview('            renderReview('all');
+        });
+
+        //all');
+        });
+
+        // ================================= ============================================================
+        //  17.===========================
+        //  17. LOCAL STORAGE
+        // = LOCAL STORAGE
+        // ============================================================
+        function saveProgress===========================================================
+        function saveProgress() {
+            try() {
+            try {
+                const data {
+                const data = {
+                    questions = {
+                    questions: currentQuestions.map: currentQuestions.map(q => q.id(q => q.id),
+                    answers:),
+                    answers: answers,
+                    results: results answers,
+                    results: results,
+                    index:,
+ currentIndex,
+                    mode: mode,
+                    timestamp                    index: currentIndex,
+                    mode:: Date.now()
+                };
+                localStorage mode,
+                    timestamp: Date.now.setItem('quizProgress', JSON.stringify()
+                };
+                localStorage.setItem('quizProgress', JSON.stringify(data));
+            } catch (e)(data));
+            } catch (e) { /* ignore */ }
+        }
+
+        { /* ignore */ }
+        }
+
+        function loadProgress() {
+            try {
+                function loadProgress() {
+            try const raw = localStorage.getItem('quizProgress');
+                if {
+                const raw = localStorage.getItem('quizProgress');
+                if (!raw) return false;
+                const (!raw) return false;
+                const data = JSON.parse(raw);
+                if data = JSON.parse(raw);
+                if (!data.questions || !data. (!data.questions || !data.answers) return false;
+                const idsanswers) return false;
+                const ids = data.questions = data.questions;
+                const valid;
+                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id.id === id));
+                if (!valid) return false));
+                if (!valid) return false;
+                const pool = ids.map(id => MA;
+                const pool = ids.map(id =>STER_QUEST MASTER_QUESTIONS.find(q =>IONS.find(q => q.id === id q.id === id)).filter(Boolean);
+)).filter(Boolean);
+                if (                if (pool.length === 0) return falsepool.length === 0) return false;
+                currentQuestions = buildQuestions(p;
+                currentQuestions = buildQuestions(pool);
+                constool);
+                const orderMap = orderMap = {};
+                data.questions {};
+                data.questions.forEach((id,.forEach((id, idx) => { idx) => { orderMap[id] = orderMap[id] = idx; });
+                currentQuestions.sort idx; });
+                currentQuestions.sort((a, b((a, b) => (order) => (orderMap[a.id]Map[a.id] || 0) || 0) - (orderMap - (orderMap[b.id] ||[b.id] || 0));
+                0));
+                answers = data.answers || {};
+                answers = data.answers || {};
+                results = data.results || {};
+                results = data.results || {};
+                currentIndex = Math.min(data.index || currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
+                Object 0, currentQuestions.length - 1);
+.keys(answers).forEach(k =>                Object.keys(answers).forEach(k => {
+                    const idx = parseInt(k);
+                    {
+                    const idx = parseInt(k);
+                    if (idx >= currentQuestions.length) if (idx >= currentQuestions.length) delete answers[k];
+                });
+                Object.keys(results). delete answers[k];
+                });
+                ObjectforEach.keys(results).forEach(k => {
+                    const idx(k => {
+                    const idx = parseInt = parseInt(k);
+                    if (idx >= current(k);
+                    if (idx >= currentQuestions.length) deleteQuestions.length) delete results[k];
+                });
+                return true results[k];
+                });
+                return true;
+            } catch;
+            } catch (e) { return (e) { return false; }
+        }
+
+        // false; }
+        }
+
+        // ================================= ============================================================
+        //  18. INIT
+        //===========================
+        //  18. INIT =================================
+        // ============================================================
+       ===========================
+        function init() function init() {
+            totalSoal {
+            totalSoalDisplay.textContent =Display.textContent = TOTAL;
+            render TOTAL;
+            renderSetupOptions();
+
+            document.getElementById('examSetupOptions();
+
+            document.getElementById('examModeModeCheck').addEventListenerCheck').addEventListener('change', function()('change', function() {
+                examMode = this {
+                examMode = this.checked;
+           .checked;
+            });
+
+            const hasProgress = loadProgress();
+            if ( });
+
+            const hasProgress = loadProgress();
+            if (hasProgress && currentQuestions.length > hasProgress && currentQuestions.length > 0) {
+               0) {
+                setupPanel.classList.add('hidden');
+                setupPanel.classList.add('hidden');
+                questionPanel.classList.remove('hidden');
+                questionPanel.classList.remove('hidden');
+                renderQuestion();
+                renderNav();
+                renderQuestion();
+                renderNav();
+                updateStats();
+                const allAnswered = currentQuestions updateStats();
+                const allAnswered = currentQuestions.every((_, i) => answers[i].every((_, i) => answers[i] !== undefined);
+                if (allAnswered !== undefined);
+                if (allAnswered && Object.keys(answers).length > && Object.keys(answers).length > 0) {
+                    showResult 0) {
+                    showResult();
+                }
+            } else {
+                resetAll();
+           ();
+                }
+            } else {
+                reset }
+
+            startBtn.addEventListener('click', ()All();
+            }
+
+            startBtn.addEventListener => {
+                if (Object.keys(('click', () => {
+                if (Object.keys(answers).length >answers).length > 0) 0) {
+                    if (!confirm {
+                    if (!confirm('Latihan sedang berjalan. Mul('Latihan sedang berjalan. Mulai ulang?')) return;
+               ai ulang?')) return;
+                }
+                startPractice();
+            });
+
+            }
+                startPractice();
+            });
+
+            document.querySelector('#modeTabs .btn document.querySelector('#modeTabs .btn[data-mode="all"]')?.[data-mode="all"]')?.click();
+       click();
+        }
+
+        init();
+        console.log }
+
+        init();
+        console.log(`✅(`✅ ${TOTAL} soal ber ${TOTAL} soal berhasil dimuat.`);
+    </hasil dimuat.`);
+    </scriptscript>
+</body>
+</html>
+>
+</body>
+</html>
