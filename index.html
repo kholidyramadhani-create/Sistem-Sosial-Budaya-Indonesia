@@ -2261,416 +2261,209 @@
             const total = currentQuestions.length;
             const correct = Object.values(results).filter(v => v === true).length;
             const wrong = total - correct;
-            const pct total - correct;
-            const pct = total > 0 ? Math.round = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-            finalScore.textContent =((correct / total) * 100) : 0;
-
-            finalScore.textContent = p pct + '%';
-            finalCorrect.textct + '%';
+            finalScore.textContent = pct + '%';
             finalCorrect.textContent = correct;
-            finalWrong.textContent = correct;
             finalWrong.textContent = wrong;
 
-            questionPanel.classListContent = wrong;
-
             questionPanel.classList.add('hidden');
-            resultPanel.classList.add('hidden');
-            resultPanel.classList.remove('hidden.remove('hidden');
-            reviewPanel.classList');
-            reviewPanel.classList.add('hidden.add('hidden');
-            saveProgress');
+            resultPanel.classList.remove('hidden');
+            reviewPanel.classList.add('hidden');
             saveProgress();
         }
 
-        //();
-        }
-
         // ============================================================
- ============================================================
-        //          //  15. REVIEW
-        // =15. REVIEW
-        // ============================================================================================
-        function renderReview(filter===========================
-        function renderReview(filter = 'all = 'all') {
-            review') {
-            reviewList.innerHTML =List.innerHTML = '';
-            let items = '';
-            let items = currentQuestions.map currentQuestions.map((q, i)((q, i) => ({ q => ({ q, i, answered: answers[i, i, answered: answers[i] !==] !== undefined, correct: undefined, correct: results[i] } results[i] }));
+        //  15. REVIEW
+        // ============================================================
+        function renderReview(filter = 'all') {
+            reviewList.innerHTML = '';
+            let items = currentQuestions.map((q, i) => ({ q, i, answered: answers[i] !== undefined, correct: results[i] }));
 
-            if ());
+            if (filter === 'correct') items = items.filter(it => it.answered && it.correct);
+            else if (filter === 'wrong') items = items.filter(it => it.answered && !it.correct);
+            else if (filter === 'unanswered') items = items.filter(it => !it.answered);
 
-            if (filter === 'correct')filter === 'correct') items = items.filter items = items.filter(it => it.(it => it.answered && it.canswered && it.correct);
-            elseorrect);
-            else if (filter === if (filter === 'wrong') items = items.filter(it 'wrong') items = items.filter(it => it.answered && ! => it.answered && !it.cit.correct);
-            else if (filter === 'orrect);
-            else if (filter ===unanswered') items = items.filter(it => !it 'unanswered') items = items.filter(it => !it.answered);
-
-            if (.answered);
-
-            if (items.lengthitems.length === 0) {
-                reviewList === 0) {
-                reviewList.innerHTML = '<p style="color:.innerHTML = '<p style="color:var(--text-secondary);padding:12var(--text-secondary);padding:12px;">Tidak ada soal dalam kategoripx;">Tidak ada soal dalam kategori ini.</p ini.</p>';
-                return;
-           >';
+            if (items.length === 0) {
+                reviewList.innerHTML = '<p style="color:var(--text-secondary);padding:12px;">Tidak ada soal dalam kategori ini.</p>';
                 return;
             }
 
-            items.forEach }
-
-            items.forEach(({ q(({ q, i, answered, i, answered, correct }) => {
-                const div, correct }) => {
+            items.forEach(({ q, i, answered, correct }) => {
                 const div = document.createElement('div');
-                div = document.createElement('div');
-                div.className = '.className = 'review-item';
-                const num =review-item';
-                const num = document document.createElement('span');
-                num.createElement('span');
-                num.className = 'r-n.className = 'r-num';
-                numum';
-                num.textContent = i.textContent = i + 1 + 1;
-                const qText;
-                const qText = document.createElement(' = document.createElement('span');
-                qspan');
-                qText.className =Text.className = 'r-q';
-                'r-q';
-                qText.text qText.textContent = q.question;
-                constContent = q.question;
+                div.className = 'review-item';
+                const num = document.createElement('span');
+                num.className = 'r-num';
+                num.textContent = i + 1;
+                const qText = document.createElement('span');
+                qText.className = 'r-q';
+                qText.textContent = q.question;
                 const ans = document.createElement('span');
-                ans = document.createElement('span');
-                ans.className = `r-answer ans.className = `r-answer ${answered ? (correct ? 'correct ${answered ? (correct ? 'correct' :' : 'wrong') : ''}`;
-                if 'wrong') : ''}`;
-                if ( (answered) {
-                    const letter = getanswered) {
+                ans.className = `r-answer ${answered ? (correct ? 'correct' : 'wrong') : ''}`;
+                if (answered) {
                     const letter = getLetter(q.correct);
-                    ans.textLetter(q.correct);
-                    ans.textContent = `✓ ${letter}.Content = `✓ ${letter}. ${q.options[q.correct]}` ${q.options[q.correct]}`;
-                } else;
+                    ans.textContent = `✓ ${letter}. ${q.options[q.correct]}`;
                 } else {
-                    ans.textContent = {
-                    ans.textContent = ' '⏳ Belum⏳ Belum dijawab dijawab';
+                    ans.textContent = '⏳ Belum dijawab';
                 }
                 div.appendChild(num);
-               ';
-                }
-                div.appendChild(num);
-                div.appendChild(qText div.appendChild(qText);
+                div.appendChild(qText);
                 div.appendChild(ans);
-                review);
-                div.appendChild(ans);
-                reviewList.appendChild(divList.appendChild(div);
+                reviewList.appendChild(div);
             });
         }
 
-        reviewToggle);
-            });
-        }
-
-        reviewToggleBtn.addEventListener('click', () =>Btn.addEventListener('click', () => {
- {
-            if (reviewPanel.classList.contains('            if (reviewPanel.classList.contains('hiddenhidden')) {
-                reviewPanel.classList.remove')) {
+        reviewToggleBtn.addEventListener('click', () => {
+            if (reviewPanel.classList.contains('hidden')) {
                 reviewPanel.classList.remove('hidden');
-               ('hidden');
                 renderReview('all');
-            } else renderReview('all');
             } else {
-                reviewPanel {
-                reviewPanel.classList.classList.add('hidden');
+                reviewPanel.classList.add('hidden');
             }
         });
 
-        closeReview.add('hidden');
-            }
-        });
+        closeReviewBtn.addEventListener('click', () => { reviewPanel.classList.add('hidden'); });
 
-        closeReviewBtn.addEventListener('click', () => {Btn.addEventListener('click', () => { reviewPanel reviewPanel.classList.add('hidden'); });
-
-.classList.add('hidden'); });
-
-        document.querySelector        document.querySelectorAllAll('.review-filter .('.review-filter .btn').forEach(btn => {
-            btn.addEventListener('clickbtn').forEach(btn => {
+        document.querySelectorAll('.review-filter .btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll', () => {
-                document.querySelectorAll('.review-filter .btn').forEach(b('.review-filter .btn').forEach(b => b.classList.remove => b.classList.remove(
+                document.querySelectorAll('.review-filter .btn').forEach(b => b.classList.remove(
                 'active-review-filter'));
-                btn.classList(
-                'active-review-filter'));
-               .add('active-review-filter');
-                render btn.classList.add('active-review-filter');
+                btn.classList.add('active-review-filter');
                 renderReview(btn.dataset.filter);
             });
-Review(btn.dataset.filter);
-                   });
-
-        // ============================================================
-        // });
         });
 
-        // =========================================================  16. RESET & RETRY===
+        // ============================================================
         //  16. RESET & RETRY
-        // =
-        // ======================================================================================================================
-        function resetAll=
+        // ============================================================
         function resetAll() {
             answers = {};
-            results() {
-            answers = {};
             results = {};
-            = {};
             currentQuestions = [];
-            currentQuestions = [];
-            currentIndex =  currentIndex = 0;
-            setup0;
-            setupPanel.classList.remove('Panel.classList.remove('hidden');
-            questionhidden');
-            questionPanel.classList.add('Panel.classList.add('hidden');
-            resultPanel.classList.add('hidden');
+            currentIndex = 0;
+            setupPanel.classList.remove('hidden');
+            questionPanel.classList.add('hidden');
             resultPanel.classList.add('hidden');
             reviewPanel.classList.add('hidden');
-            reviewPanel.classList.add('hidden');
-hidden');
-            localStorage.removeItem('quiz            localStorage.removeItem('quizProgress');
-Progress');
+            localStorage.removeItem('quizProgress');
             updateStats();
         }
 
-        resetBtn.addEventListener            updateStats();
-        }
-
-        resetBtn('click', resetAll);
-        result.addEventListener('click', resetAll);
-       ResetBtn.addEventListener('click', resetAll resultResetBtn.addEventListener('click', resetAll);
-        restartFromQuestionBtn.addEventListener);
-        restartFromQuestionBtn('click',.addEventListener('click', () => {
-            () => {
-            if (confirm(' if (confirm('Yakin ingin mengYakin ingin mengulang latihanulang latihan dari awal? Progress dari awal? Progress akan direset.' akan direset.')) {
-                resetAll();
-           )) {
+        resetBtn.addEventListener('click', resetAll);
+        resultResetBtn.addEventListener('click', resetAll);
+        restartFromQuestionBtn.addEventListener('click', () => {
+            if (confirm('Yakin ingin mengulang latihan dari awal? Progress akan direset.')) {
                 resetAll();
             }
         });
 
-        retryWrongBtn.addEventListener }
-        });
-
-        retryWrongBtn.addEventListener('click', ()('click', () => {
-            const => {
-            const wrongIndices = wrongIndices = Object.keys(results). Object.keys(results).filter(k => resultsfilter(k => results[k] === false[k] === false).map(Number).map(Number);
-            if ();
-            if (wrongIndices.length === 0)wrongIndices.length === 0) { alert('Tidak ada soal yang { alert('Tidak ada soal yang salah! salah! 🎉'); return; 🎉'); return; }
-            const }
-            const wrongQuestions = wrong wrongQuestions = wrongIndices.map(iIndices.map(i => currentQuestions[i]);
-            => currentQuestions[i]);
-            currentQuestions currentQuestions = buildQuestions(wrongQuestions);
- = buildQuestions(wrongQuestions);
-                       shuffle(currentQuestions);
- shuffle(currentQuestions            answers = {};
-            results = {};
-            currentIndex =);
+        retryWrongBtn.addEventListener('click', () => {
+            const wrongIndices = Object.keys(results).filter(k => results[k] === false).map(Number);
+            if (wrongIndices.length === 0) { alert('Tidak ada soal yang salah! 🎉'); return; }
+            const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
+            currentQuestions = buildQuestions(wrongQuestions);
+            shuffle(currentQuestions);
             answers = {};
             results = {};
             currentIndex = 0;
-            resultPanel.classList.add(' 0;
-            resultPanel.classList.addhidden');
+            resultPanel.classList.add('hidden');
             questionPanel.classList.remove('hidden');
-           ('hidden');
-            questionPanel.classList.remove('hidden');
-            renderQuestion();
-            renderNav();
             renderQuestion();
             renderNav();
             updateStats();
         });
 
-        resultReview updateStats();
-        });
-
-        resultReviewBtn.addEventListener('click', () =>Btn.addEventListener('click', () => {
-            resultPanel.classList.add('hidden {
+        resultReviewBtn.addEventListener('click', () => {
             resultPanel.classList.add('hidden');
             reviewPanel.classList.remove('hidden');
-');
-            reviewPanel.classList.remove('hidden');
-            renderReview('            renderReview('all');
+            renderReview('all');
         });
 
-        //all');
-        });
-
-        // ================================= ============================================================
-        //  17.===========================
-        //  17. LOCAL STORAGE
-        // = LOCAL STORAGE
         // ============================================================
-        function saveProgress===========================================================
+        //  17. LOCAL STORAGE
+        // ============================================================
         function saveProgress() {
-            try() {
             try {
-                const data {
                 const data = {
-                    questions = {
-                    questions: currentQuestions.map: currentQuestions.map(q => q.id(q => q.id),
-                    answers:),
+                    questions: currentQuestions.map(q => q.id),
                     answers: answers,
-                    results: results answers,
                     results: results,
-                    index:,
- currentIndex,
+                    index: currentIndex,
                     mode: mode,
-                    timestamp                    index: currentIndex,
-                    mode:: Date.now()
-                };
-                localStorage mode,
-                    timestamp: Date.now.setItem('quizProgress', JSON.stringify()
+                    timestamp: Date.now()
                 };
                 localStorage.setItem('quizProgress', JSON.stringify(data));
-            } catch (e)(data));
             } catch (e) { /* ignore */ }
-        }
-
-        { /* ignore */ }
         }
 
         function loadProgress() {
             try {
-                function loadProgress() {
-            try const raw = localStorage.getItem('quizProgress');
-                if {
                 const raw = localStorage.getItem('quizProgress');
                 if (!raw) return false;
-                const (!raw) return false;
                 const data = JSON.parse(raw);
-                if data = JSON.parse(raw);
-                if (!data.questions || !data. (!data.questions || !data.answers) return false;
-                const idsanswers) return false;
-                const ids = data.questions = data.questions;
-                const valid;
-                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id.id === id));
-                if (!valid) return false));
+                if (!data.questions || !data.answers) return false;
+                const ids = data.questions;
+                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id));
                 if (!valid) return false;
-                const pool = ids.map(id => MA;
-                const pool = ids.map(id =>STER_QUEST MASTER_QUESTIONS.find(q =>IONS.find(q => q.id === id q.id === id)).filter(Boolean);
-)).filter(Boolean);
-                if (                if (pool.length === 0) return falsepool.length === 0) return false;
-                currentQuestions = buildQuestions(p;
+                const pool = ids.map(id => MASTER_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+                if (pool.length === 0) return false;
                 currentQuestions = buildQuestions(pool);
-                constool);
-                const orderMap = orderMap = {};
-                data.questions {};
-                data.questions.forEach((id,.forEach((id, idx) => { idx) => { orderMap[id] = orderMap[id] = idx; });
-                currentQuestions.sort idx; });
-                currentQuestions.sort((a, b((a, b) => (order) => (orderMap[a.id]Map[a.id] || 0) || 0) - (orderMap - (orderMap[b.id] ||[b.id] || 0));
-                0));
-                answers = data.answers || {};
+                const orderMap = {};
+                data.questions.forEach((id, idx) => { orderMap[id] = idx; });
+                currentQuestions.sort((a, b) => (orderMap[a.id] || 0) - (orderMap[b.id] || 0));
                 answers = data.answers || {};
                 results = data.results || {};
-                results = data.results || {};
-                currentIndex = Math.min(data.index || currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
-                Object 0, currentQuestions.length - 1);
-.keys(answers).forEach(k =>                Object.keys(answers).forEach(k => {
+                currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
+                Object.keys(answers).forEach(k => {
                     const idx = parseInt(k);
-                    {
+                    if (idx >= currentQuestions.length) delete answers[k];
+                });
+                Object.keys(results).forEach(k => {
                     const idx = parseInt(k);
-                    if (idx >= currentQuestions.length) if (idx >= currentQuestions.length) delete answers[k];
-                });
-                Object.keys(results). delete answers[k];
-                });
-                ObjectforEach.keys(results).forEach(k => {
-                    const idx(k => {
-                    const idx = parseInt = parseInt(k);
-                    if (idx >= current(k);
-                    if (idx >= currentQuestions.length) deleteQuestions.length) delete results[k];
-                });
-                return true results[k];
+                    if (idx >= currentQuestions.length) delete results[k];
                 });
                 return true;
-            } catch;
-            } catch (e) { return (e) { return false; }
+            } catch (e) { return false; }
         }
 
-        // false; }
-        }
-
-        // ================================= ============================================================
-        //  18. INIT
-        //===========================
-        //  18. INIT =================================
         // ============================================================
-       ===========================
-        function init() function init() {
-            totalSoal {
-            totalSoalDisplay.textContent =Display.textContent = TOTAL;
-            render TOTAL;
+        //  18. INIT
+        // ============================================================
+        function init() {
+            totalSoalDisplay.textContent = TOTAL;
             renderSetupOptions();
 
-            document.getElementById('examSetupOptions();
-
-            document.getElementById('examModeModeCheck').addEventListenerCheck').addEventListener('change', function()('change', function() {
-                examMode = this {
+            document.getElementById('examModeCheck').addEventListener('change', function() {
                 examMode = this.checked;
-           .checked;
             });
 
             const hasProgress = loadProgress();
-            if ( });
-
-            const hasProgress = loadProgress();
-            if (hasProgress && currentQuestions.length > hasProgress && currentQuestions.length > 0) {
-               0) {
-                setupPanel.classList.add('hidden');
+            if (hasProgress && currentQuestions.length > 0) {
                 setupPanel.classList.add('hidden');
                 questionPanel.classList.remove('hidden');
-                questionPanel.classList.remove('hidden');
-                renderQuestion();
-                renderNav();
                 renderQuestion();
                 renderNav();
                 updateStats();
-                const allAnswered = currentQuestions updateStats();
-                const allAnswered = currentQuestions.every((_, i) => answers[i].every((_, i) => answers[i] !== undefined);
-                if (allAnswered !== undefined);
-                if (allAnswered && Object.keys(answers).length > && Object.keys(answers).length > 0) {
-                    showResult 0) {
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered && Object.keys(answers).length > 0) {
                     showResult();
                 }
             } else {
                 resetAll();
-           ();
-                }
-            } else {
-                reset }
-
-            startBtn.addEventListener('click', ()All();
             }
 
-            startBtn.addEventListener => {
-                if (Object.keys(('click', () => {
-                if (Object.keys(answers).length >answers).length > 0) 0) {
-                    if (!confirm {
-                    if (!confirm('Latihan sedang berjalan. Mul('Latihan sedang berjalan. Mulai ulang?')) return;
-               ai ulang?')) return;
+            startBtn.addEventListener('click', () => {
+                if (Object.keys(answers).length > 0) {
+                    if (!confirm('Latihan sedang berjalan. Mulai ulang?')) return;
                 }
                 startPractice();
             });
 
-            }
-                startPractice();
-            });
-
-            document.querySelector('#modeTabs .btn document.querySelector('#modeTabs .btn[data-mode="all"]')?.[data-mode="all"]')?.click();
-       click();
+            document.querySelector('#modeTabs .btn[data-mode="all"]')?.click();
         }
 
         init();
-        console.log }
-
-        init();
-        console.log(`✅(`✅ ${TOTAL} soal ber ${TOTAL} soal berhasil dimuat.`);
-    </hasil dimuat.`);
-    </scriptscript>
-</body>
-</html>
->
+        console.log(`✅ ${TOTAL} soal berhasil dimuat.`);
+    </script>
 </body>
 </html>
